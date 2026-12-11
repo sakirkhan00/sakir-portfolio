@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07090E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SakirFolio">
+    <title>Sakir Khan — MIS Executive, Data Operations & Full-Stack Candidate</title>
+    <link id="dynamic-manifest" rel="manifest" href="">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Apple-Grade Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#07090E',
+                        surface: '#0E1118',
+                        surfaceCard: '#131722',
+                        gold: '#F5B700',
+                        goldBright: '#FFD147',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --ease-ios: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            background-color: #07090E;
+            color: #F5F5F7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* iOS Frosted Glassmorphism */
+        .ios-glass {
+            background: rgba(16, 20, 29, 0.76);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .ios-card {
+            background: linear-gradient(155deg, rgba(21, 26, 38, 0.88), rgba(11, 14, 21, 0.94));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.45s var(--ease-ios), border-color 0.35s ease, box-shadow 0.45s var(--ease-ios);
+        }
+
+        .ios-card:hover {
+            border-color: rgba(245, 183, 0, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75), 0 0 28px rgba(245, 183, 0, 0.12);
+        }
+
+        /* Seamless Portrait Vignette Mask */
+        .portrait-vignette {
+            -webkit-mask-image: radial-gradient(ellipse 68% 74% at 50% 45%, #000 54%, transparent 96%);
+            mask-image: radial-gradient(ellipse 68% 74% at 50% 45%, #000 54%, transparent 96%);
+        }
+
+        /* Ambient Gold & Warm Amber Glow */
+        .gold-aura {
+            background: radial-gradient(circle at 40% 40%, rgba(245, 183, 0, 0.30) 0%, rgba(255, 138, 0, 0.16) 42%, rgba(245, 183, 0, 0.05) 68%, transparent 80%);
+            filter: blur(60px);
+            transition: transform 0.2s linear;
+        }
+
+        /* Smooth Scroll Reveal */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(26px) scale(0.985);
+            transition: opacity 0.8s var(--ease-ios), transform 0.8s var(--ease-ios);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Studio Edit Mode Outline */
+        .editable-active {
+            outline: 1.5px dashed #F5B700;
+            outline-offset: 4px;
+            border-radius: 8px;
+            cursor: text;
+        }
+
+        /* Voice Mic Listening Pulse */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            70% { transform: scale(1.38); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .mic-listening::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #F5B700;
+            animation: pulseRing 1.3s infinite;
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #07090E; }
+        ::-webkit-scrollbar-thumb { background: #242A3A; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B700; }
+    </style>
+</head>
+<body class="selection:bg-gold selection:text-obsidian">
+
+    <!-- iOS Dynamic Island Toast Notification -->
+    <div id="ios-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 -translate-y-4 transition-all duration-500 ease-out">
+        <div class="ios-glass px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2.5 border border-gold/30">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span id="ios-toast-msg" class="text-xs font-medium text-white tracking-wide">Saved</span>
+        </div>
+    </div>
+
+    <!-- Studio Edit Control Bar (Hidden until "Studio Edit" is clicked) -->
+    <div id="studio-toolbar" class="hidden fixed top-0 left-0 right-0 z-[70] bg-gradient-to-r from-[#F5B700] via-[#FF9F1C] to-[#F5B700] text-obsidian px-4 py-2.5 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-extrabold">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>PORTFOLIO STUDIO EDITOR</span>
+                <span class="hidden xl:inline font-semibold bg-black/15 px-2.5 py-0.5 rounded-full">Edit highlighted text • Upload portrait, resume & Excel/PDF files</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="triggerPortraitUpload()" class="px-3 py-1.5 rounded-full bg-obsidian text-white hover:bg-gray-900 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i data-lucide="camera" class="w-3.5 h-3.5 text-gold"></i> Upload Photo
+                </button>
+                <button onclick="triggerResumeUpload()" class="px-3 py-1.5 rounded-full bg-obsidian text-white hover:bg-gray-900 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i data-lucide="file-up" class="w-3.5 h-3.5 text-gold"></i> Upload Resume PDF
+                </button>
+                <button onclick="openAddProjectModal()" class="px-3 py-1.5 rounded-full bg-obsidian text-white hover:bg-gray-900 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i data-lucide="folder-plus" class="w-3.5 h-3.5 text-emerald-400"></i> + Add Project / File
+                </button>
+                <button onclick="exportStandaloneHtml()" class="px-3.5 py-1.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-900 text-xs font-bold flex items-center gap-1.5 shadow transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Updated Site (.html)
+                </button>
+                <button onclick="toggleStudioMode()" class="px-3 py-1.5 rounded-full bg-black/20 hover:bg-black/30 text-obsidian text-xs font-bold transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="portrait-file-input" accept="image/*" class="hidden" onchange="handlePortraitFile(event)">
+    <input type="file" id="resume-file-input" accept=".pdf,.doc,.docx" class="hidden" onchange="handleResumeFile(event)">
+
+    <!-- Floating iOS Navigation Bar -->
+    <header id="top-navbar" class="fixed top-4 left-0 right-0 z-50 px-4 transition-all duration-300">
+        <nav class="max-w-6xl mx-auto ios-glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl">
+            <a href="#stage" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-gold to-amber-500 text-obsidian font-display font-extrabold text-xs flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                    SK
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-sm tracking-tight text-white leading-none">Sakir Khan</span>
+                    <span class="text-[10px] text-gold font-medium mt-0.5">Candidate Portfolio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center gap-7 text-xs font-medium text-gray-300">
+                <a href="#stage" class="hover:text-gold transition">Overview</a>
+                <a href="#about" class="hover:text-gold transition">About Me</a>
+                <a href="#projects" class="hover:text-gold transition">Projects & Files</a>
+                <a href="#skills" class="hover:text-gold transition">Tech & MIS Stack</a>
+                <a href="#contact" class="hover:text-gold transition">Contact</a>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2">
+                <!-- Install SakirFolio App Button -->
+                <button onclick="triggerAppInstall()" class="px-3 py-1.5 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs font-semibold flex items-center gap-1.5 transition" title="Install SakirFolio App">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">SakirFolio App</span>
+                </button>
+
+                <!-- Studio Edit Mode Button -->
+                <button onclick="toggleStudioMode()" id="studio-toggle-btn" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-200 flex items-center gap-1.5 transition">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-gold"></i>
+                    <span>Studio Edit</span>
+                </button>
+
+                <!-- Download Resume CTA -->
+                <button onclick="downloadOrPreviewResume()" class="hidden md:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold hover:bg-goldBright text-obsidian font-bold text-xs shadow-lg transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Resume</span>
+                </button>
+
+                <button onclick="toggleMobileNav()" aria-label="Menu" class="lg:hidden w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-200">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-nav-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 ios-glass rounded-3xl p-5 shadow-2xl">
+            <div class="flex flex-col space-y-3 text-sm font-medium text-gray-200">
+                <a href="#stage" onclick="toggleMobileNav()" class="hover:text-gold">Overview</a>
+                <a href="#about" onclick="toggleMobileNav()" class="hover:text-gold">About Me</a>
+                <a href="#projects" onclick="toggleMobileNav()" class="hover:text-gold">Projects & Excel/PDF Files</a>
+                <a href="#skills" onclick="toggleMobileNav()" class="hover:text-gold">Skills & Experience</a>
+                <a href="#contact" onclick="toggleMobileNav()" class="hover:text-gold">Contact Details</a>
+                <div class="pt-2 border-t border-white/10 flex gap-2">
+                    <button onclick="toggleMobileNav(); downloadOrPreviewResume();" class="flex-1 py-2.5 rounded-2xl bg-gold text-obsidian text-xs font-bold">Download Resume</button>
+                    <button onclick="toggleMobileNav(); triggerAppInstall();" class="flex-1 py-2.5 rounded-2xl bg-white/10 text-gold text-xs font-semibold">Get App</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. APPLE-STYLE SCROLL-SCRUBBED CANDIDATE PORTRAIT STAGE (280vh)       -->
+    <!-- ===================================================================== -->
+    <section id="stage" class="relative h-[280vh] w-full">
+        <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+
+            <!-- Ambient Gold Studio Glow -->
+            <div id="portrait-aura" class="gold-aura absolute w-[340px] h-[340px] sm:w-[560px] sm:h-[560px] rounded-full pointer-events-none"></div>
+
+            <!-- Subtle Grid Texture -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none"></div>
+
+            <!-- Center Portrait Layer (Scroll-Scrubbed Scale, Parallax & Tilt) -->
+            <div id="portrait-wrapper" class="relative z-10 w-[86vw] sm:w-[440px] md:w-[500px] h-[66vh] sm:h-[76vh] flex items-center justify-center pointer-events-none select-none will-change-transform">
+                <img id="hero-portrait-img"
+                     src=""
+                     alt="Sakir Khan Candidate Portrait"
+                     class="hidden w-full h-full object-cover object-top portrait-vignette brightness-95 contrast-110">
+
+                <!-- Candidate Silhouette Placeholder (Until Portrait Photo is Uploaded) -->
+                <div id="portrait-placeholder" class="w-full h-full flex flex-col items-center justify-center portrait-vignette relative">
+                    <svg viewBox="0 0 400 500" class="w-full h-full max-h-[500px] drop-shadow-2xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldRim" x1="60" y1="60" x2="340" y2="440" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFD147"/>
+                                <stop offset="50%" stop-color="#F5B700"/>
+                                <stop offset="100%" stop-color="#B45309"/>
+                            </linearGradient>
+                            <linearGradient id="darkFill" x1="200" y1="90" x2="200" y2="490" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#161B28"/>
+                                <stop offset="100%" stop-color="#07090E"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="200" cy="165" r="76" fill="url(#darkFill)" stroke="url(#goldRim)" stroke-width="3"/>
+                        <path d="M72 470C72 365 126 292 200 292C274 292 328 365 328 470" fill="url(#darkFill)" stroke="url(#goldRim)" stroke-width="3" stroke-linecap="round"/>
+                        <text x="200" y="175" text-anchor="middle" fill="#F5B700" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" letter-spacing="2">SK</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Upload Portrait Button (Visible in Studio Edit or when no photo is set yet) -->
+            <button id="floating-photo-btn" onclick="triggerPortraitUpload()" class="pointer-events-auto absolute bottom-20 sm:bottom-10 left-1/2 -translate-x-1/2 z-30 ios-glass hover:border-gold/60 px-4 py-2 rounded-full text-xs font-medium text-gray-200 flex items-center gap-2 shadow-xl transition group">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-gold group-hover:scale-110 transition"></i>
+                <span id="portrait-btn-label">Upload My Portrait Photo</span>
+            </button>
+
+            <!-- CHAPTER 1 (0% - 33% Scroll): Candidate Introduction for Recruiters -->
+            <div id="chapter-1" class="absolute inset-0 z-20 max-w-6xl mx-auto px-5 sm:px-8 flex flex-col justify-between py-24 sm:py-28 pointer-events-none transition-all duration-300">
+                <div class="grid grid-cols-1 md:grid-cols-12 items-center my-auto gap-6">
+                    <!-- Left Headline -->
+                    <div class="md:col-span-6 space-y-3 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-[11px] font-semibold tracking-wider uppercase text-gold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span data-edit="heroBadge">Open to MIS, Data Ops & IT Roles</span>
+                        </div>
+                        <h1 data-edit="heroTitle" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
+                            Hi, I'm<br><span class="bg-gradient-to-r from-goldBright via-gold to-amber-500 bg-clip-text text-transparent">Sakir Khan.</span>
+                        </h1>
+                    </div>
+
+                    <!-- Right Candidate Pitch -->
+                    <div class="md:col-span-5 md:col-start-8 text-center md:text-left space-y-4 pointer-events-auto">
+                        <p data-edit="heroSubtitle" class="text-sm sm:text-base text-gray-300 leading-relaxed font-normal">
+                            24-year-old <strong class="text-white">BCA Graduate (2025)</strong> & Data Quality Associate at <strong class="text-white">Tech Mahindra</strong>. Skilled in <strong class="text-gold">Advanced Excel MIS</strong>, <strong class="text-white">Python & Node.js</strong>, <strong class="text-white">MySQL</strong>, and <strong class="text-white">Video Editing</strong>—ready to deliver accurate reporting and technical execution for your team.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <button onclick="downloadOrPreviewResume()" class="px-5 py-2.5 rounded-full bg-gold hover:bg-goldBright text-obsidian font-bold text-xs flex items-center gap-1.5 transition shadow-lg">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Download Resume</span>
+                            </button>
+                            <a href="#projects" class="px-5 py-2.5 rounded-full ios-glass hover:border-gold/40 text-white font-semibold text-xs transition">
+                                View Excel & Code Work
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Recruiter Highlights Strip -->
+                <div class="hidden sm:grid grid-cols-4 gap-4 pt-6 border-t border-white/10 text-xs">
+                    <div><span class="text-gold font-mono mr-1.5">01</span><span class="text-gray-300 font-medium">MIS & Advanced Excel</span></div>
+                    <div><span class="text-gold font-mono mr-1.5">02</span><span class="text-gray-300 font-medium">Tech Mahindra DQ Ops</span></div>
+                    <div><span class="text-gold font-mono mr-1.5">03</span><span class="text-gray-300 font-medium">Python, Node.js & SQL</span></div>
+                    <div><span class="text-gold font-mono mr-1.5">04</span><span class="text-gray-300 font-medium">L1 IT Support & Video</span></div>
+                </div>
+            </div>
+
+            <!-- CHAPTER 2 (34% - 68% Scroll): Corporate Data Quality & MIS Proof -->
+            <div id="chapter-2" class="opacity-0 translate-y-8 absolute inset-0 z-20 max-w-6xl mx-auto px-5 sm:px-8 flex items-center pointer-events-none transition-all duration-300">
+                <div class="grid grid-cols-1 md:grid-cols-12 w-full items-center gap-8">
+                    <div class="md:col-span-6 space-y-4 text-center md:text-left">
+                        <span class="text-xs font-mono uppercase tracking-widest text-gold">02 / Corporate Experience & MIS</span>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+                            Built for <span class="text-gold">Zero-Error</span> Data Operations.
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            In my current Data Quality role at <strong class="text-white">Tech Mahindra (Kolkata)</strong>, I audit high-volume records under strict SLAs. I combine that operational discipline with <strong class="text-white">SUMIFS, XLOOKUP, PivotTables, and SQL</strong> to automate management reports.
+                        </p>
+                    </div>
+                    <div class="md:col-span-4 md:col-start-9 space-y-3">
+                        <div class="ios-glass p-4 rounded-2xl flex items-center justify-between">
+                            <span class="text-xs text-gray-300">Excel & MIS Reporting</span>
+                            <span class="text-xs font-bold text-gold">SUMIFS / XLOOKUP</span>
+                        </div>
+                        <div class="ios-glass p-4 rounded-2xl flex items-center justify-between">
+                            <span class="text-xs text-gray-300">Backend & Scripting</span>
+                            <span class="text-xs font-bold text-emerald-400">Python / Node.js / SQL</span>
+                        </div>
+                        <div class="ios-glass p-4 rounded-2xl flex items-center justify-between">
+                            <span class="text-xs text-gray-300">Current Employer</span>
+                            <span class="text-xs font-bold text-white">Tech Mahindra</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAPTER 3 (69% - 100% Scroll): Technical & Creative Versatility -->
+            <div id="chapter-3" class="opacity-0 translate-y-8 absolute inset-0 z-20 max-w-6xl mx-auto px-5 sm:px-8 flex items-center pointer-events-none transition-all duration-300">
+                <div class="max-w-xl mx-auto md:mx-0 text-center md:text-left space-y-4">
+                    <span class="text-xs font-mono uppercase tracking-widest text-gold">03 / Immediate Value for Your Team</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+                        Analytical Rigor + <span class="text-gold">Modern Tech Stack.</span>
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        Whether your organization needs an <strong class="text-white">MIS Executive</strong>, <strong class="text-white">Data Operations Analyst</strong>, or <strong class="text-white">L1 Desktop Support</strong> professional, I bring a BCA foundation, fast learning speed, and hands-on project proof.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Scroll Progress Pill -->
+            <div class="absolute right-5 top-1/2 -translate-y-1/2 z-30 hidden sm:flex flex-col items-center gap-2">
+                <div class="w-1 h-24 rounded-full bg-white/10 overflow-hidden">
+                    <div id="stage-progress-bar" class="w-full h-1/3 bg-gold rounded-full transition-all duration-150"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ABOUT ME & CANDIDATE PROFILE (Recruiter Summary)                   -->
+    <!-- ===================================================================== -->
+    <section id="about" class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 py-20">
+        <div class="reveal-up ios-card rounded-[2rem] p-7 sm:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-gold">Candidate Profile</span>
+                    <h2 data-edit="aboutHeading" class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                        About Me — Detail-Oriented BCA Graduate Ready to Contribute from Day One.
+                    </h2>
+                    <p data-edit="aboutBody" class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        I am <strong class="text-white">Sakir Khan</strong>, a 24-year-old Bachelor of Computer Applications (BCA, 2025) graduate based in Kolkata, currently working at <strong class="text-white">Tech Mahindra</strong> in the Data Quality (DQ) Verification process. My daily responsibilities include auditing records for accuracy, maintaining SLA compliance, and preparing structured reports. Alongside corporate data operations, I have hands-on skills in <strong class="text-gold">Advanced Excel (SUMIFS, XLOOKUP, PivotTables)</strong>, <strong class="text-white">Python, Node.js, MySQL</strong>, <strong class="text-white">L1 Desktop Troubleshooting</strong>, and <strong class="text-white">Video Editing</strong>.
+                    </p>
+
+                    <!-- Candidate Key Facts -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="bg-obsidian/85 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-[11px] text-gray-400">Age & Location</div>
+                            <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5">24 • Kolkata</div>
+                        </div>
+                        <div class="bg-obsidian/85 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-[11px] text-gray-400">Qualification</div>
+                            <div class="font-display text-base sm:text-lg font-bold text-gold mt-0.5">BCA (2025)</div>
+                        </div>
+                        <div class="bg-obsidian/85 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-[11px] text-gray-400">Current Role</div>
+                            <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5">Tech Mahindra</div>
+                        </div>
+                        <div class="bg-obsidian/85 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-[11px] text-gray-400">Target Roles</div>
+                            <div class="font-display text-base sm:text-lg font-bold text-emerald-400 mt-0.5">MIS / Data / IT</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidate Resume Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-obsidian/90 border border-gold/25 rounded-3xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold flex items-center justify-center">
+                            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white">Updated Candidate Resume</h3>
+                            <p id="resume-status-text" class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+                                Ready for HR & hiring managers: covers BCA academics, Tech Mahindra DQ experience, Excel MIS dashboards, and Python/Node.js projects.
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="downloadOrPreviewResume()" class="flex-1 py-3 px-4 rounded-2xl bg-gold hover:bg-goldBright text-obsidian font-bold text-xs flex items-center justify-center gap-2 transition shadow-lg">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Download CV</span>
+                            </button>
+                            <button onclick="triggerResumeUpload()" class="py-3 px-4 rounded-2xl ios-glass hover:border-gold/50 text-gray-200 font-semibold text-xs flex items-center justify-center gap-2 transition">
+                                <i data-lucide="upload" class="w-4 h-4 text-gold"></i>
+                                <span>Replace PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MY PROJECTS & ATTACHED EXCEL / PDF WORK SAMPLES                    -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 py-20">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-gold">Proof of Work</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-1">
+                    My Projects & <span class="text-gold">Work Samples</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-400 mt-2">
+                    Open or download my Excel MIS workbooks, Python/Node.js web apps, and video editing samples.
+                </p>
+            </div>
+
+            <!-- Category Filter + Add Project/File Button -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterProjects('All')" class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-gold text-obsidian transition" data-cat="All">All</button>
+                <button onclick="filterProjects('MIS & Excel')" class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium ios-glass text-gray-300 hover:text-white transition" data-cat="MIS & Excel">MIS & Excel</button>
+                <button onclick="filterProjects('Python & Node.js')" class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium ios-glass text-gray-300 hover:text-white transition" data-cat="Python & Node.js">Python & Node.js</button>
+                <button onclick="filterProjects('Video Editing')" class="proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium ios-glass text-gray-300 hover:text-white transition" data-cat="Video Editing">Video Editing</button>
+                <button onclick="openAddProjectModal()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-gold hover:text-obsidian text-gold border border-gold/40 flex items-center gap-1 transition">
+                    <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i> + Add Project / Excel
+                </button>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Rendered Dynamically -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SKILLS & EXPERIENCE (MIS + Python/Node.js + L1 Support)            -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 py-20">
+        <div class="reveal-up mb-10">
+            <span class="text-xs font-mono uppercase tracking-widest text-gold">Core Competencies</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Technical Stack & Corporate Experience</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1: Advance Excel & MIS -->
+            <div class="reveal-up ios-card rounded-3xl p-7 space-y-4">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                    <i data-lucide="table-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Advance Excel & MIS</h3>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Automated daily/monthly MIS trackers, KPI dashboards, data cleaning, and high-accuracy quality auditing at Tech Mahindra.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">SUMIFS & XLOOKUP</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">PivotTables</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">Data Validation</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">SLA Reporting</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Python, Node.js & Databases -->
+            <div class="reveal-up ios-card rounded-3xl p-7 space-y-4">
+                <div class="w-11 h-11 rounded-2xl bg-gold/15 text-gold flex items-center justify-center">
+                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Python, Node.js & SQL</h3>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Modern backend scripting, REST APIs, relational database querying, and responsive web interfaces backed by a BCA degree.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">Python</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">Node.js</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">MySQL</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">JavaScript / HTML5</span>
+                </div>
+            </div>
+
+            <!-- Card 3: L1 Desktop Support & Video Editing -->
+            <div class="reveal-up ios-card rounded-3xl p-7 space-y-4">
+                <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                    <i data-lucide="monitor-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">IT Support & Video Editing</h3>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Windows OS troubleshooting, hardware/network diagnostics for L1 Desktop Support, plus crisp short-form video editing.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">L1 Desktop Support</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">Windows & Networking</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] text-gray-200">Video Editing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CONTACT ME (For Recruiters & Hiring Managers)                      -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-28">
+        <div class="reveal-up ios-card rounded-[2rem] p-8 sm:p-12 relative overflow-hidden">
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-gold">Contact Candidate</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                        Schedule an <span class="text-gold">Interview</span> With Me.
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        I am actively interviewing for <strong class="text-white">MIS Executive, Data Operations, and L1 IT Support</strong> roles in Kolkata (and remote opportunities). Reach out anytime via phone or email.
+                    </p>
+
+                    <!-- Direct Contact Info (Editable in Studio Edit Mode) -->
+                    <div class="space-y-3 pt-2">
+                        <div class="ios-glass p-4 rounded-2xl flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-gray-400">Direct Phone / WhatsApp</div>
+                                    <div id="display-phone" data-edit="contactPhone" class="text-sm sm:text-base font-bold text-white">9593269481</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="copyTextValue('contactPhone')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition">Copy</button>
+                                <a id="link-phone" href="tel:9593269481" class="px-3.5 py-1.5 rounded-xl bg-gold text-obsidian text-xs font-bold">Call</a>
+                            </div>
+                        </div>
+
+                        <div class="ios-glass p-4 rounded-2xl flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[11px] text-gray-400">Official Email</div>
+                                    <div id="display-email" data-edit="contactEmail" class="text-sm sm:text-base font-bold text-white truncate">mrsakirkhan.work@gmail.com</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button onclick="copyTextValue('contactEmail')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition">Copy</button>
+                                <a id="link-email" href="mailto:mrsakirkhan.work@gmail.com" class="px-3.5 py-1.5 rounded-xl bg-white text-obsidian text-xs font-bold">Email</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recruiter Interview Message Form -->
+                <div class="lg:col-span-6">
+                    <form onsubmit="handleRecruiterInquiry(event)" class="bg-obsidian/85 border border-white/10 rounded-3xl p-6 sm:p-7 space-y-4">
+                        <h3 class="font-display text-lg font-bold text-white">Send Interview / Role Details</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <input type="text" required placeholder="Recruiter / HR Name" class="w-full px-4 py-3 rounded-2xl bg-surfaceCard border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-gold">
+                            <input type="text" required placeholder="Company Name" class="w-full px-4 py-3 rounded-2xl bg-surfaceCard border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-gold">
+                        </div>
+                        <input type="email" required placeholder="Company Email" class="w-full px-4 py-3 rounded-2xl bg-surfaceCard border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-gold">
+                        <textarea rows="3" required placeholder="Share job role (e.g., MIS Executive / Data Ops) or interview schedule..." class="w-full px-4 py-3 rounded-2xl bg-surfaceCard border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-gold"></textarea>
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gold hover:bg-goldBright text-obsidian font-bold text-xs sm:text-sm shadow-lg transition">
+                            Send Details to Sakir Khan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-10 text-center text-xs text-gray-500">
+            © 2026 Sakir Khan • Candidate Portfolio & SakirFolio Web App • Kolkata, India
+        </footer>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. RECRUITER AI ASSISTANT (Muted Voice by Default + Strict Scope)     -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <!-- Frosted iOS Chat Window -->
+        <div id="ai-drawer" class="hidden mb-3 w-[92vw] sm:w-[395px] ios-glass rounded-[1.75rem] shadow-2xl overflow-hidden flex flex-col border border-gold/25">
+            <!-- Header -->
+            <div class="px-4 py-3.5 bg-white/5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-gold text-obsidian flex items-center justify-center font-bold shadow">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-xs sm:text-sm font-bold text-white">Sakir's Career Assistant</h4>
+                        <span id="voice-status-badge" class="text-[11px] text-gray-400 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Voice Reply: Muted (Tap speaker to enable)
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <!-- Speaker Mute / Unmute Toggle (OFF by default so typing never makes unexpected sound) -->
+                    <button onclick="toggleVoiceOutput()" id="voice-tts-btn" title="Turn Voice Reply ON / OFF" class="px-2.5 h-8 rounded-full bg-white/10 hover:bg-white/15 text-gray-400 text-[11px] font-semibold flex items-center gap-1 transition">
+                        <i id="voice-tts-icon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+                        <span id="voice-tts-label">Muted</span>
+                    </button>
+                    <button onclick="toggleAiDrawer()" aria-label="Close" class="w-8 h-8 rounded-full hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="ai-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs sm:text-sm bg-obsidian/60">
+                <div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-none p-3.5 text-gray-200 leading-relaxed">
+                    Hello! 👋 Welcome to <strong class="text-gold">Sakir Khan's</strong> candidate portfolio. Ask me anything about his <strong>About Me, Skills (Excel, Python, Node.js, SQL, Video Editing), Tech Mahindra Experience, Projects, or Contact Details</strong>!
+                </div>
+            </div>
+
+            <!-- Clean Recruiter Quick Pills -->
+            <div class="px-3 py-2 bg-white/[0.02] border-t border-white/5 flex gap-1.5 overflow-x-auto">
+                <button onclick="askSuggested('About me')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian text-[11px] text-gray-200 font-medium transition">About Me</button>
+                <button onclick="askSuggested('Skills and tech stack')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian text-[11px] text-gray-200 font-medium transition">Skills</button>
+                <button onclick="askSuggested('My projects')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian text-[11px] text-gray-200 font-medium transition">My Projects</button>
+                <button onclick="askSuggested('Contact me')" class="shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian text-[11px] text-gray-200 font-medium transition">Contact Me</button>
+            </div>
+
+            <!-- Input + Optional Mic Form -->
+            <form onsubmit="handleAiForm(event)" class="p-3 bg-white/5 border-t border-white/10 flex items-center gap-2">
+                <button type="button" onclick="startVoiceRecognition()" id="mic-btn" title="Voice Input (Speak)" class="relative w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-gold flex items-center justify-center shrink-0 transition">
+                    <i data-lucide="mic" class="w-4 h-4"></i>
+                </button>
+                <input id="ai-input" type="text" placeholder="Type or use mic to ask about Sakir..." class="flex-1 px-3.5 py-2 rounded-full bg-obsidian/90 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-gold">
+                <button type="submit" aria-label="Send" class="w-9 h-9 rounded-full bg-gold hover:bg-goldBright text-obsidian flex items-center justify-center shrink-0 shadow transition">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating AI Trigger Pill -->
+        <button onclick="toggleAiDrawer()" class="ml-auto flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs sm:text-sm shadow-2xl hover:scale-105 transition">
+            <i data-lucide="message-square-text" class="w-4 h-4"></i>
+            <span>Ask Sakir's AI</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: ADD PROJECT + ATTACH EXCEL / PDF / IMAGE FILE                -->
+    <!-- ===================================================================== -->
+    <div id="add-project-modal" class="hidden fixed inset-0 z-[75] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="ios-card rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 my-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-white">Add Project or Excel / PDF File</h3>
+                    <p class="text-[11px] text-gray-400">Attach your actual .xlsx workbook, PDF report, or screenshot so recruiters can open and download it.</p>
+                </div>
+                <button onclick="closeAddProjectModal()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <form onsubmit="submitNewProject(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-300 mb-1">Project / Workbook Title *</label>
+                    <input id="proj-title-in" type="text" required placeholder="e.g., Region-Wise Monthly Sales MIS Dashboard" class="w-full px-4 py-2.5 rounded-2xl bg-obsidian border border-white/10 text-xs sm:text-sm text-white focus:border-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-300 mb-1">Category *</label>
+                    <select id="proj-cat-in" class="w-full px-4 py-2.5 rounded-2xl bg-obsidian border border-white/10 text-xs sm:text-sm text-white focus:border-gold focus:outline-none">
+                        <option value="MIS & Excel">MIS & Excel</option>
+                        <option value="Python & Node.js">Python & Node.js</option>
+                        <option value="Video Editing">Video Editing</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-300 mb-1">Description (What problem it solves) *</label>
+                    <textarea id="proj-desc-in" rows="2" required placeholder="Explain formulas used (SUMIFS, XLOOKUP, Pivot) or tech stack..." class="w-full px-4 py-2.5 rounded-2xl bg-obsidian border border-white/10 text-xs sm:text-sm text-white focus:border-gold focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-300 mb-1">Skills / Formulas Used *</label>
+                    <input id="proj-tags-in" type="text" required placeholder="Excel, SUMIFS, XLOOKUP, PivotTables" class="w-full px-4 py-2.5 rounded-2xl bg-obsidian border border-white/10 text-xs sm:text-sm text-white focus:border-gold focus:outline-none">
+                </div>
+
+                <!-- Direct File Upload Box (.xlsx, .xls, .csv, .pdf, images) -->
+                <div class="p-3.5 rounded-2xl bg-obsidian/90 border border-dashed border-gold/40 space-y-2">
+                    <label class="block text-xs font-bold text-gold flex items-center gap-1.5">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                        <span>Upload Excel (.xlsx/.csv), PDF, or Screenshot File</span>
+                    </label>
+                    <input id="proj-file-in" type="file" accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg,.webp" class="w-full text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-gold file:text-obsidian hover:file:bg-goldBright cursor-pointer">
+                    <p class="text-[10px] text-gray-400">Recruiters will get direct "Open / Preview" and "Download File" buttons on this project card.</p>
+                </div>
+
+                <!-- Optional External URL -->
+                <div>
+                    <label class="block text-[11px] font-semibold text-gray-300 mb-1">Or External Google Drive / GitHub Link (Optional)</label>
+                    <input id="proj-url-in" type="url" placeholder="https://drive.google.com/..." class="w-full px-4 py-2.5 rounded-2xl bg-obsidian border border-white/10 text-xs sm:text-sm text-white focus:border-gold focus:outline-none">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-2xl bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs sm:text-sm shadow-lg transition">
+                    Publish Project to Portfolio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: IN-PAGE FILE PREVIEWER (PDF, Screenshot & Excel Inspector)   -->
+    <!-- ===================================================================== -->
+    <div id="file-preview-modal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="ios-card rounded-3xl max-w-3xl w-full p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="file-check" class="w-5 h-5 text-gold shrink-0"></i>
+                    <h3 id="preview-modal-title" class="font-display text-base sm:text-lg font-bold text-white truncate">Project File Preview</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="preview-download-btn" class="px-3.5 py-1.5 rounded-full bg-gold text-obsidian text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+                    </button>
+                    <button onclick="closeFilePreview()" class="w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white flex items-center justify-center">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="preview-modal-body" class="min-h-[280px] max-h-[68vh] overflow-auto rounded-2xl bg-obsidian flex items-center justify-center p-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: SAKIRFOLIO APP INSTALL & ANDROID APK GUIDE                   -->
+    <!-- ===================================================================== -->
+    <div id="app-install-modal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="ios-card rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-gold to-amber-500 text-obsidian font-display font-extrabold text-base flex items-center justify-center shadow-lg">
+                        SK
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white">SakirFolio App</h3>
+                        <span class="text-[11px] text-emerald-400 font-medium">Official Portfolio App • Synced Live</span>
+                    </div>
+                </div>
+                <button onclick="closeAppModal()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Install <strong class="text-gold">SakirFolio</strong> directly on your Android phone, iPhone, or Desktop from Chrome/Edge—it opens full-screen without browser bars and shows all live projects, Excel files, and resume updates automatically!
+            </p>
+
+            <div class="space-y-2.5 text-xs bg-obsidian/90 border border-white/10 rounded-2xl p-4">
+                <div class="font-bold text-gold">How to Install on Android / Chrome:</div>
+                <p class="text-gray-300">1. Open your deployed portfolio link in <strong>Google Chrome</strong>.</p>
+                <p class="text-gray-300">2. Tap the <strong>3 dots (⋮)</strong> at the top-right → tap <strong>"Add to Home screen" / "Install app"</strong>.</p>
+                <p class="text-gray-300">3. <strong>SakirFolio</strong> installs with the custom gold SK icon!</p>
+                <div class="pt-2 border-t border-white/10 text-[11px] text-gray-400">
+                    <strong class="text-white">Need a standalone .APK file?</strong> Once deployed on Vercel/Netlify, paste your live URL into <span class="text-gold font-mono">pwabuilder.com</span> to generate a signed Android <code>SakirFolio.apk</code> in 1 click.
+                </div>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button id="native-pwa-install-btn" onclick="runNativeInstallPrompt()" class="hidden flex-1 py-3 rounded-2xl bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs">
+                    Install Now
+                </button>
+                <button onclick="closeAppModal()" class="flex-1 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs">
+                    Got It
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CORE APPLICATION SCRIPT (State, Excel/PDF Handlers, AI & PWA App)     -->
+    <!-- ===================================================================== -->
+    <script id="embedded-portfolio-state">
+        const INITIAL_PORTFOLIO_STATE = {
+            portraitDataUrl: "",
+            resumeDataUrl: "",
+            resumeFileName: "",
+            texts: {
+                heroBadge: "Open to MIS, Data Ops & IT Roles",
+                heroTitle: "Hi, I'm Sakir Khan.",
+                heroSubtitle: "24-year-old BCA Graduate (2025) & Data Quality Associate at Tech Mahindra. Skilled in Advanced Excel MIS, Python & Node.js, MySQL, and Video Editing—ready to deliver accurate reporting and technical execution for your team.",
+                aboutHeading: "About Me — Detail-Oriented BCA Graduate Ready to Contribute from Day One.",
+                aboutBody: "I am Sakir Khan, a 24-year-old Bachelor of Computer Applications (BCA, 2025) graduate based in Kolkata, currently working at Tech Mahindra in the Data Quality (DQ) Verification process. My daily responsibilities include auditing records for accuracy, maintaining SLA compliance, and preparing structured reports. Alongside corporate data operations, I have hands-on skills in Advanced Excel (SUMIFS, XLOOKUP, PivotTables), Python, Node.js, MySQL, L1 Desktop Troubleshooting, and Video Editing.",
+                contactPhone: "9593269481",
+                contactEmail: "mrsakirkhan.work@gmail.com"
+            },
+            projects: [
+                {
+                    id: "p1",
+                    category: "MIS & Excel",
+                    title: "Region-Wise Sales & KPI MIS Dashboard",
+                    desc: "Automated multi-zone sales tracking workbook built with SUMIFS, XLOOKUP, PivotTables, and conditional formatting to monitor monthly revenue targets and regional variance.",
+                    tags: ["Advance Excel", "SUMIFS", "XLOOKUP", "PivotTables"],
+                    fileName: "",
+                    fileDataUrl: "",
+                    fileType: "",
+                    externalUrl: ""
+                },
+                {
+                    id: "p2",
+                    category: "Python & Node.js",
+                    title: "OLX Clone Full-Stack Marketplace",
+                    desc: "Peer-to-peer classifieds web application featuring structured product listings, category search filters, user authentication, and relational MySQL database backend.",
+                    tags: ["Python", "Node.js", "MySQL", "JavaScript"],
+                    fileName: "",
+                    fileDataUrl: "",
+                    fileType: "",
+                    externalUrl: ""
+                },
+                {
+                    id: "p3",
+                    category: "Python & Node.js",
+                    title: "Autonomous Drone Delivery Web Interface",
+                    desc: "Modern logistics dashboard for live order tracking, delivery zone calculation, and responsive UI state management.",
+                    tags: ["Node.js", "JavaScript", "Tailwind CSS"],
+                    fileName: "",
+                    fileDataUrl: "",
+                    fileType: "",
+                    externalUrl: ""
+                },
+                {
+                    id: "p4",
+                    category: "Video Editing",
+                    title: "High-Retention Short-Form Reels & Edits",
+                    desc: "Crisp talking-head and storytelling video edits engineered for audience retention with dynamic captions, clean transitions, and balanced audio.",
+                    tags: ["Video Editing", "Retention Pacing", "Audio Sync"],
+                    fileName: "",
+                    fileDataUrl: "",
+                    fileType: "",
+                    externalUrl: ""
+                }
+            ]
+        };
+
+        let state = JSON.parse(localStorage.getItem('sakir_candidate_portfolio_v2')) || JSON.parse(JSON.stringify(INITIAL_PORTFOLIO_STATE));
+        let studioMode = false;
+        let currentProjectFilter = 'All';
+        let voiceOutputEnabled = false; // Muted by default so typing never causes unwanted speech
+        let deferredInstallPrompt = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            setupDynamicAppManifest();
+            syncStateToUI();
+            initScrollReveal();
+            initPortraitScrollScrub();
+        });
+
+        function persistState() {
+            try {
+                localStorage.setItem('sakir_candidate_portfolio_v2', JSON.stringify(state));
+            } catch (err) {
+                showIosToast("Storage full — remember to click 'Export Updated Site (.html)' to save large files!");
+            }
+        }
+
+        function syncStateToUI() {
+            document.querySelectorAll('[data-edit]').forEach(el => {
+                const key = el.getAttribute('data-edit');
+                if (state.texts[key]) {
+                    if (key === 'heroTitle') {
+                        el.innerHTML = `Hi, I'm<br><span class="bg-gradient-to-r from-goldBright via-gold to-amber-500 bg-clip-text text-transparent">Sakir Khan.</span>`;
+                    } else {
+                        el.textContent = state.texts[key];
+                    }
+                }
+            });
+
+            const phone = state.texts.contactPhone || "9593269481";
+            const email = state.texts.contactEmail || "mrsakirkhan.work@gmail.com";
+            document.getElementById('link-phone').href = `tel:${phone}`;
+            document.getElementById('link-email').href = `mailto:${email}`;
+
+            // Portrait Image Sync
+            const imgEl = document.getElementById('hero-portrait-img');
+            const placeholderEl = document.getElementById('portrait-placeholder');
+            const photoBtn = document.getElementById('floating-photo-btn');
+            const btnLabel = document.getElementById('portrait-btn-label');
+
+            if (state.portraitDataUrl) {
+                imgEl.src = state.portraitDataUrl;
+                imgEl.classList.remove('hidden');
+                placeholderEl.classList.add('hidden');
+                btnLabel.textContent = "Change Portrait Photo";
+                // Hide floating photo button outside Studio Mode once photo is uploaded for cleaner recruiter look
+                photoBtn.classList.toggle('hidden', !studioMode);
+            } else {
+                imgEl.classList.add('hidden');
+                placeholderEl.classList.remove('hidden');
+                btnLabel.textContent = "Upload My Portrait Photo";
+                photoBtn.classList.remove('hidden');
+            }
+
+            // Resume Status Sync
+            const resumeText = document.getElementById('resume-status-text');
+            if (state.resumeFileName) {
+                resumeText.innerHTML = `Attached CV: <strong class="text-emerald-400">${escapeHtml(state.resumeFileName)}</strong> — Ready for recruiter download.`;
+            }
+
+            renderProjectCards();
+        }
+
+        // =====================================================================
+        // APPLE-STYLE SCROLL-SCRUBBED PORTRAIT STAGE
+        // =====================================================================
+        function initPortraitScrollScrub() {
+            const stage = document.getElementById('stage');
+            const portrait = document.getElementById('portrait-wrapper');
+            const aura = document.getElementById('portrait-aura');
+            const ch1 = document.getElementById('chapter-1');
+            const ch2 = document.getElementById('chapter-2');
+            const ch3 = document.getElementById('chapter-3');
+            const progressBar = document.getElementById('stage-progress-bar');
+
+            let ticking = false;
+
+            function updateStage() {
+                const rect = stage.getBoundingClientRect();
+                const scrollableDistance = rect.height - window.innerHeight;
+                if (scrollableDistance <= 0) return;
+
+                const p = Math.max(0, Math.min(1, -rect.top / scrollableDistance));
+                const scale = 1 + Math.sin(p * Math.PI) * 0.14;
+                const shiftX = Math.sin(p * Math.PI * 1.5) * (window.innerWidth < 768 ? 0 : 46);
+                const rotateY = Math.sin(p * Math.PI * 2) * 5;
+
+                portrait.style.transform = `translate3d(${shiftX}px, ${-p * 18}px, 0) scale(${scale.toFixed(4)}) perspective(900px) rotateY(${rotateY.toFixed(2)}deg)`;
+                aura.style.transform = `translate3d(${-shiftX * 0.8}px, ${p * 24}px, 0) scale(${1 + p * 0.25})`;
+
+                if (progressBar) progressBar.style.height = `${Math.max(15, p * 100)}%`;
+
+                if (p < 0.32) {
+                    const fade1 = 1 - Math.max(0, (p - 0.20) / 0.12);
+                    ch1.style.opacity = fade1.toFixed(2);
+                    ch1.style.transform = `translateY(${-p * 55}px)`;
+                    ch1.style.pointerEvents = fade1 > 0.3 ? 'auto' : 'none';
+                } else {
+                    ch1.style.opacity = '0';
+                    ch1.style.pointerEvents = 'none';
+                }
+
+                if (p >= 0.30 && p <= 0.70) {
+                    const in2 = Math.min(1, (p - 0.30) / 0.10);
+                    const out2 = p > 0.58 ? 1 - (p - 0.58) / 0.12 : 1;
+                    const op2 = Math.max(0, Math.min(in2, out2));
+                    ch2.style.opacity = op2.toFixed(2);
+                    ch2.style.transform = `translateY(${(1 - op2) * 24}px)`;
+                } else {
+                    ch2.style.opacity = '0';
+                }
+
+                if (p > 0.66) {
+                    const in3 = Math.min(1, (p - 0.66) / 0.12);
+                    ch3.style.opacity = in3.toFixed(2);
+                    ch3.style.transform = `translateY(${(1 - in3) * 24}px)`;
+                } else {
+                    ch3.style.opacity = '0';
+                }
+
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateStage);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            updateStage();
+        }
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+        }
+
+        // =====================================================================
+        // PROJECTS & ATTACHED EXCEL / PDF FILES (Open, Download, Add, Delete)
+        // =====================================================================
+        function renderProjectCards() {
+            const container = document.getElementById('projects-container');
+            const filtered = currentProjectFilter === 'All'
+                ? state.projects
+                : state.projects.filter(p => p.category === currentProjectFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400 text-sm ios-card rounded-3xl">No projects in this category yet. Click "+ Add Project / Excel" to upload one.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(proj => {
+                const hasAttachedFile = Boolean(proj.fileDataUrl && proj.fileName);
+                const hasExternalLink = Boolean(proj.externalUrl);
+
+                let fileActionHtml = '';
+                if (hasAttachedFile) {
+                    fileActionHtml = `
+                        <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+                            <button onclick="openProjectFilePreview('${proj.id}')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i data-lucide="eye" class="w-3.5 h-3.5 text-gold"></i>
+                                <span>Open / Preview</span>
+                            </button>
+                            <button onclick="downloadProjectFile('${proj.id}')" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-goldBright text-obsidian text-xs font-bold flex items-center gap-1.5 transition shadow">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Download (${escapeHtml(proj.fileName)})</span>
+                            </button>
+                        </div>
+                    `;
+                } else if (hasExternalLink) {
+                    fileActionHtml = `
+                        <div class="mt-4 pt-3 border-t border-white/10">
+                            <a href="${escapeHtml(proj.externalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold hover:bg-goldBright text-obsidian text-xs font-bold transition">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                <span>Open Project / Workbook</span>
+                            </a>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="ios-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative group">
+                        <button onclick="deleteProjectById('${proj.id}')" title="Delete Project" class="${studioMode ? 'flex' : 'hidden group-hover:flex'} absolute top-5 right-5 w-8 h-8 rounded-full bg-red-600/90 hover:bg-red-500 text-white items-center justify-center shadow-lg transition">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold tracking-wide">${escapeHtml(proj.category)}</span>
+                                ${hasAttachedFile ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-semibold"><i data-lucide="paperclip" class="w-3 h-3"></i> File Attached</span>` : ''}
+                            </div>
+                            <h3 class="font-display text-xl font-bold text-white pr-8">${escapeHtml(proj.title)}</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-2.5 leading-relaxed">${escapeHtml(proj.desc)}</p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-2 mt-5">
+                                ${proj.tags.map(tag => `<span class="px-2.5 py-1 rounded-lg bg-white/5 text-gray-300 text-[11px] font-medium">${escapeHtml(tag)}</span>`).join('')}
+                            </div>
+                            ${fileActionHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterProjects(cat) {
+            currentProjectFilter = cat;
+            document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = "proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-gold text-obsidian transition";
+                } else {
+                    btn.className = "proj-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium ios-glass text-gray-300 hover:text-white transition";
+                }
+            });
+            renderProjectCards();
+        }
+
+        function openAddProjectModal() { document.getElementById('add-project-modal').classList.remove('hidden'); }
+        function closeAddProjectModal() { document.getElementById('add-project-modal').classList.add('hidden'); }
+
+        function submitNewProject(e) {
+            e.preventDefault();
+            const title = document.getElementById('proj-title-in').value.trim();
+            const category = document.getElementById('proj-cat-in').value;
+            const desc = document.getElementById('proj-desc-in').value.trim();
+            const tags = document.getElementById('proj-tags-in').value.split(',').map(s => s.trim()).filter(Boolean);
+            const externalUrl = document.getElementById('proj-url-in').value.trim();
+            const fileInput = document.getElementById('proj-file-in');
+            const file = fileInput.files[0];
+
+            const saveProjectObj = (fileName, fileDataUrl, fileType) => {
+                state.projects.unshift({
+                    id: 'proj-' + Date.now(),
+                    title,
+                    category,
+                    desc,
+                    tags,
+                    fileName: fileName || "",
+                    fileDataUrl: fileDataUrl || "",
+                    fileType: fileType || "",
+                    externalUrl
+                });
+                persistState();
+                renderProjectCards();
+                e.target.reset();
+                closeAddProjectModal();
+                showIosToast(fileName ? `Added "${title}" with ${fileName}!` : `Added "${title}"!`);
+            };
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => saveProjectObj(file.name, ev.target.result, file.type);
+                reader.readAsDataURL(file);
+            } else {
+                saveProjectObj("", "", "");
+            }
+        }
+
+        function downloadProjectFile(id) {
+            const proj = state.projects.find(p => p.id === id);
+            if (!proj || !proj.fileDataUrl) return;
+            const a = document.createElement('a');
+            a.href = proj.fileDataUrl;
+            a.download = proj.fileName || 'Sakir_Khan_Project_File';
+            a.click();
+            showIosToast(`Downloading ${proj.fileName}...`);
+        }
+
+        function openProjectFilePreview(id) {
+            const proj = state.projects.find(p => p.id === id);
+            if (!proj || !proj.fileDataUrl) return;
+
+            document.getElementById('preview-modal-title').textContent = proj.fileName;
+            const dlBtn = document.getElementById('preview-download-btn');
+            dlBtn.onclick = () => downloadProjectFile(id);
+
+            const body = document.getElementById('preview-modal-body');
+            const lowerName = proj.fileName.toLowerCase();
+
+            if (lowerName.endsWith('.pdf')) {
+                body.innerHTML = `<iframe src="${proj.fileDataUrl}" class="w-full h-[62vh] rounded-xl border-0"></iframe>`;
+            } else if (/\.(png|jpg|jpeg|webp|gif)$/.test(lowerName)) {
+                body.innerHTML = `<img src="${proj.fileDataUrl}" alt="${escapeHtml(proj.fileName)}" class="max-h-[62vh] w-auto rounded-xl shadow-lg">`;
+            } else {
+                // Excel (.xlsx, .xls, .csv) Ready-to-Download Inspector Card
+                body.innerHTML = `
+                    <div class="text-center space-y-4 py-8 px-4 max-w-md">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-bold text-white">${escapeHtml(proj.fileName)}</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            This Microsoft Excel workbook includes live formulas (<strong>SUMIFS, XLOOKUP, PivotTables</strong>). Click below to download and open it in Excel or Google Sheets.
+                        </p>
+                        <button onclick="downloadProjectFile('${proj.id}')" class="px-6 py-3 rounded-2xl bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs inline-flex items-center gap-2 shadow-lg">
+                            <i data-lucide="download" class="w-4 h-4"></i> Download Excel Workbook
+                        </button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('file-preview-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeFilePreview() {
+            document.getElementById('file-preview-modal').classList.add('hidden');
+        }
+
+        function deleteProjectById(id) {
+            state.projects = state.projects.filter(p => p.id !== id);
+            persistState();
+            renderProjectCards();
+            showIosToast("Project removed.");
+        }
+
+        // =====================================================================
+        // STUDIO EDIT MODE, PORTRAIT UPLOAD, RESUME PDF & HTML EXPORT
+        // =====================================================================
+        function toggleStudioMode() {
+            studioMode = !studioMode;
+            const bar = document.getElementById('studio-toolbar');
+            const nav = document.getElementById('top-navbar');
+
+            if (studioMode) {
+                bar.classList.remove('hidden');
+                nav.classList.add('top-14');
+                nav.classList.remove('top-4');
+                document.querySelectorAll('[data-edit]').forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    el.classList.add('editable-active');
+                });
+                showIosToast("Studio Edit ON — Edit text, upload files, then click Export.");
+            } else {
+                document.querySelectorAll('[data-edit]').forEach(el => {
+                    const key = el.getAttribute('data-edit');
+                    state.texts[key] = el.textContent.trim();
+                    el.removeAttribute('contenteditable');
+                    el.classList.remove('editable-active');
+                });
+                persistState();
+                bar.classList.add('hidden');
+                nav.classList.remove('top-14');
+                nav.classList.add('top-4');
+                showIosToast("Changes saved!");
+            }
+            syncStateToUI();
+        }
+
+        function triggerPortraitUpload() { document.getElementById('portrait-file-input').click(); }
+
+        function handlePortraitFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                state.portraitDataUrl = ev.target.result;
+                persistState();
+                syncStateToUI();
+                showIosToast("Portrait photo updated!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function triggerResumeUpload() { document.getElementById('resume-file-input').click(); }
+
+        function handleResumeFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                state.resumeDataUrl = ev.target.result;
+                state.resumeFileName = file.name;
+                persistState();
+                syncStateToUI();
+                showIosToast(`Resume "${file.name}" attached!`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function downloadOrPreviewResume() {
+            if (state.resumeDataUrl) {
+                const a = document.createElement('a');
+                a.href = state.resumeDataUrl;
+                a.download = state.resumeFileName || 'Sakir_Khan_Resume.pdf';
+                a.click();
+                showIosToast("Downloading Sakir Khan's Resume...");
+            } else {
+                showIosToast("Click 'Replace PDF' (or Studio Edit -> Upload Resume PDF) to attach your CV file!");
+            }
+        }
+
+        function exportStandaloneHtml() {
+            if (studioMode) toggleStudioMode();
+            const clone = document.documentElement.cloneNode(true);
+            const scriptEl = clone.querySelector('#embedded-portfolio-state');
+            if (scriptEl) {
+                scriptEl.textContent = scriptEl.textContent.replace(
+                    /const INITIAL_PORTFOLIO_STATE = \{[\s\S]*?\};\n/,
+                    `const INITIAL_PORTFOLIO_STATE = ${JSON.stringify(state, null, 4)};\n`
+                );
+            }
+            const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showIosToast("Exported index.html with all attached files! Ready to deploy.");
+        }
+
+        // =====================================================================
+        // SAKIRFOLIO APP MANIFEST & INSTALL HANDLER
+        // =====================================================================
+        function setupDynamicAppManifest() {
+            const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%2307090E'/><circle cx='256' cy='256' r='210' fill='none' stroke='%23F5B700' stroke-width='20'/><text x='256' y='296' text-anchor='middle' fill='%23F5B700' font-family='sans-serif' font-weight='800' font-size='180'>SK</text></svg>`;
+            const iconUrl = "data:image/svg+xml;utf8," + svgIcon;
+
+            const manifest = {
+                name: "SakirFolio — Sakir Khan Portfolio",
+                short_name: "SakirFolio",
+                description: "Official Candidate Portfolio of Sakir Khan — MIS Executive, Data Operations, Python & Node.js Developer.",
+                start_url: window.location.href,
+                display: "standalone",
+                background_color: "#07090E",
+                theme_color: "#F5B700",
+                icons: [
+                    { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+                    { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+                ]
+            };
+
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                document.getElementById('native-pwa-install-btn').classList.remove('hidden');
+            });
+        }
+
+        function triggerAppInstall() {
+            document.getElementById('app-install-modal').classList.remove('hidden');
+        }
+        function closeAppModal() {
+            document.getElementById('app-install-modal').classList.add('hidden');
+        }
+        async function runNativeInstallPrompt() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            closeAppModal();
+        }
+
+        // =====================================================================
+        // RECRUITER AI ASSISTANT (Muted Voice Default + Strict Scope)
+        // =====================================================================
+        function toggleAiDrawer() {
+            document.getElementById('ai-drawer').classList.toggle('hidden');
+        }
+
+        function toggleVoiceOutput() {
+            voiceOutputEnabled = !voiceOutputEnabled;
+            const btn = document.getElementById('voice-tts-btn');
+            const label = document.getElementById('voice-tts-label');
+            const badge = document.getElementById('voice-status-badge');
+
+            if (voiceOutputEnabled) {
+                btn.className = "px-2.5 h-8 rounded-full bg-gold text-obsidian text-[11px] font-bold flex items-center gap-1 transition";
+                label.textContent = "Voice ON";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span> Voice Reply: Active`;
+                showIosToast("Voice Reply turned ON");
+            } else {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                btn.className = "px-2.5 h-8 rounded-full bg-white/10 hover:bg-white/15 text-gray-400 text-[11px] font-semibold flex items-center gap-1 transition";
+                label.textContent = "Muted";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Voice Reply: Muted`;
+                showIosToast("Voice Reply Muted");
+            }
+        }
+
+        function speakReply(plainText) {
+            if (!voiceOutputEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(plainText);
+            utterance.lang = 'en-US';
+            utterance.rate = 1.02;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function startVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showIosToast("Voice mic input is supported in Chrome or Edge.");
+                return;
+            }
+            const micBtn = document.getElementById('mic-btn');
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+
+            micBtn.classList.add('mic-listening');
+            showIosToast("Listening... Ask your question");
+
+            recognition.onresult = (event) => {
+                document.getElementById('ai-input').value = event.results[0][0].transcript;
+                handleAiForm(new Event('submit'));
+            };
+            recognition.onerror = () => showIosToast("Couldn't catch audio. Please try again.");
+            recognition.onend = () => micBtn.classList.remove('mic-listening');
+            recognition.start();
+        }
+
+        function askSuggested(q) {
+            document.getElementById('ai-input').value = q;
+            handleAiForm(new Event('submit'));
+        }
+
+        function handleAiForm(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendAiBubble('user', text);
+            input.value = '';
+
+            setTimeout(() => {
+                const { html, speech } = getSakirAiResponse(text);
+                appendAiBubble('bot', html);
+                speakReply(speech);
+            }, 260);
+        }
+
+        function appendAiBubble(sender, content) {
+            const box = document.getElementById('ai-messages');
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = "flex justify-end";
+                wrapper.innerHTML = `<div class="bg-gold text-obsidian font-semibold rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[82%] shadow">${escapeHtml(content)}</div>`;
+            } else {
+                wrapper.className = "flex justify-start";
+                wrapper.innerHTML = `<div class="bg-white/5 border border-white/10 rounded-2xl rounded-tl-none p-3.5 text-gray-200 max-w-[88%] leading-relaxed">${content}</div>`;
+            }
+            box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function getSakirAiResponse(raw) {
+            const q = raw.toLowerCase().trim();
+            const phone = state.texts.contactPhone || "9593269481";
+            const email = state.texts.contactEmail || "mrsakirkhan.work@gmail.com";
+
+            // Warm Greetings
+            if (/\b(how are you|how r u|how are you doing|how's it going|kaisa hai|kaise ho)\b/.test(q)) {
+                const msg = "I'm doing really well, thank you for asking! How can I help you explore Sakir Khan's profile, skills, or projects today?";
+                return { html: msg, speech: msg };
+            }
+            if (/^(hi|hello|hey|good morning|good evening|namaste)\b/.test(q)) {
+                const msg = "Hello! Thanks for reviewing Sakir Khan's candidate portfolio. Would you like details on his Tech Mahindra experience, Excel & Python/Node.js skills, or contact information?";
+                return { html: msg, speech: msg };
+            }
+
+            // About Me / Age / Education
+            if (/\b(about|sakir|who|age|old|education|degree|bca|graduate|background|bio|intro)\b/.test(q)) {
+                return {
+                    html: `<strong>About Sakir Khan:</strong><br>Sakir is a <strong>24-year-old BCA (2025) graduate</strong> based in Kolkata, currently working at <strong>Tech Mahindra</strong> in Data Quality (DQ) Verification. He is actively seeking roles in <strong>MIS Executive, Data Operations, and L1 IT Support</strong>.`,
+                    speech: "Sakir Khan is a 24-year-old BCA graduate based in Kolkata, currently working at Tech Mahindra in Data Quality Verification. He is seeking roles in MIS Executive, Data Operations, and L1 IT Support."
+                };
+            }
+
+            // Experience / Tech Mahindra
+            if (/\b(tech mahindra|work|company|experience|job|role|career|current)\b/.test(q)) {
+                return {
+                    html: `<strong>Work Experience:</strong><br>Sakir works at <strong>Tech Mahindra (Kolkata)</strong> as a Customer Support Associate in the <strong>Data Quality Verification</strong> process—performing high-accuracy record auditing, SLA compliance, and structured MIS reporting.`,
+                    speech: "Sakir works at Tech Mahindra in Kolkata in the Data Quality Verification process, handling high-accuracy record auditing, SLA compliance, and structured reporting."
+                };
+            }
+
+            // Skills & Tech Stack
+            if (/\b(skill|excel|mis|coding|code|programming|python|node|nodejs|sql|mysql|video|edit|support|stack)\b/.test(q)) {
+                return {
+                    html: `<strong>Skills & Tech Stack:</strong><br>• <strong>Advance Excel & MIS:</strong> SUMIFS, XLOOKUP, PivotTables, data cleaning & KPI dashboards.<br>• <strong>Coding & Databases:</strong> Python, Node.js, MySQL, JavaScript & HTML/CSS.<br>• <strong>IT & Media:</strong> L1 Desktop Support troubleshooting & high-retention Video Editing.`,
+                    speech: "Sakir's core skills include Advance Excel and MIS reporting with SUMIFS, XLOOKUP, and PivotTables; Python, Node.js, and MySQL development; L1 Desktop Support; and Video Editing."
+                };
+            }
+
+            // My Projects
+            if (/\b(project|portfolio|dashboard|olx|drone|work sample|excel file|workbook)\b/.test(q)) {
+                return {
+                    html: `<strong>Featured Projects:</strong><br>1. <strong>Region-Wise Sales & KPI MIS Dashboard</strong> (Excel, SUMIFS, XLOOKUP)<br>2. <strong>OLX Clone Full-Stack Marketplace</strong> (Python, Node.js, MySQL)<br>3. <strong>Autonomous Drone Delivery UI</strong> (Node.js, JS)<br>4. <strong>High-Retention Short-Form Video Edits</strong><br>You can open or download attached project files directly in the <strong>Projects</strong> section!`,
+                    speech: "Sakir's projects include a Region-Wise Sales MIS Dashboard in Excel, an OLX Clone built with Python, Node.js, and MySQL, a Drone Delivery interface, and video edits."
+                };
+            }
+
+            // Contact Me / Resume
+            if (/\b(contact|phone|number|call|whatsapp|email|gmail|mail|reach|resume|cv|hire|interview)\b/.test(q)) {
+                return {
+                    html: `<strong>Contact Sakir Khan:</strong><br>• <strong>Phone / WhatsApp:</strong> ${escapeHtml(phone)}<br>• <strong>Email:</strong> ${escapeHtml(email)}<br>• <strong>Location:</strong> Kolkata, West Bengal<br>You can also download his resume directly from the top navigation bar or About section.`,
+                    speech: `You can contact Sakir Khan by phone at ${phone.split('').join(' ')}, or via email at ${email}.`
+                };
+            }
+
+            // Strict Out-of-Scope Boundary (No Google Search)
+            const refusal = "I don't have information on that topic. That query falls outside this portfolio's scope—I am specifically designed to share details about Sakir Khan's profile, experience, skills, projects, and contact information.";
+            return { html: refusal, speech: refusal };
+        }
+
+        // =====================================================================
+        // HELPERS
+        // =====================================================================
+        function toggleMobileNav() { document.getElementById('mobile-nav-menu').classList.toggle('hidden'); }
+
+        function copyTextValue(key) {
+            const val = state.texts[key];
+            const temp = document.createElement('input');
+            temp.value = val;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showIosToast(`Copied: ${val}`);
+        }
+
+        function handleRecruiterInquiry(e) {
+            e.preventDefault();
+            e.target.reset();
+            showIosToast("Interview details sent to Sakir Khan!");
+        }
+
+        function showIosToast(msg) {
+            const toast = document.getElementById('ios-toast');
+            document.getElementById('ios-toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            setTimeout(() => toast.classList.add('opacity-0', '-translate-y-4'), 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+    </script>
+</body>
+</html>
