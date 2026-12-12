@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="dark" data-accent="gold">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
@@ -13,9 +13,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS & Lucide Icons -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         :root {
@@ -23,9 +22,9 @@
             --bg-deep: #111115;
             --bg-surface: #121217;
             --bg-elevated: #191920;
-            --bg-card: rgba(24, 24, 29, 0.84);
-            --bg-glass: rgba(18, 18, 22, 0.90);
-            --border-color: rgba(255, 255, 255, 0.11);
+            --bg-card: rgba(24, 24, 29, 0.86);
+            --bg-glass: rgba(18, 18, 22, 0.92);
+            --border-color: rgba(255, 255, 255, 0.12);
             --text-main: #fafafa;
             --text-sub: #a1a1aa;
             --text-muted: #71717a;
@@ -42,9 +41,9 @@
             --bg-deep: #e8e8ed;
             --bg-surface: #ffffff;
             --bg-elevated: #f1f5f9;
-            --bg-card: rgba(255, 255, 255, 0.92);
-            --bg-glass: rgba(255, 255, 255, 0.94);
-            --border-color: rgba(15, 23, 42, 0.12);
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-glass: rgba(255, 255, 255, 0.96);
+            --border-color: rgba(15, 23, 42, 0.14);
             --text-main: #0f172a;
             --text-sub: #475569;
             --text-muted: #64748b;
@@ -80,7 +79,6 @@
             box-sizing: border-box;
         }
 
-        /* 1. STRICT ZERO HORIZONTAL OVERFLOW / SIDE-SHIFT GUARD */
         html, body {
             width: 100%;
             max-width: 100%;
@@ -110,8 +108,8 @@
 
         .text-accent { color: var(--accent); }
         .bg-accent { background-color: var(--accent); color: var(--accent-contrast); }
-        .bg-accent-soft { background-color: rgba(var(--accent-rgb), 0.15); }
-        .border-accent { border-color: rgba(var(--accent-rgb), 0.45); }
+        .bg-accent-soft { background-color: rgba(var(--accent-rgb), 0.16); }
+        .border-accent { border-color: rgba(var(--accent-rgb), 0.48); }
 
         .ios-glass {
             background: var(--bg-glass);
@@ -125,7 +123,7 @@
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border-color);
-            box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.38);
             transition: transform 0.38s var(--ease-ios), border-color 0.3s ease, box-shadow 0.38s var(--ease-ios);
         }
 
@@ -134,7 +132,6 @@
             transform: translateY(-2px);
         }
 
-        /* Top Apple-style Scroll Hairline Indicator */
         #top-scroll-hairline {
             position: fixed;
             top: 0;
@@ -149,7 +146,7 @@
 
         .nav-scrolled {
             box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.5);
-            border-color: rgba(var(--accent-rgb), 0.4);
+            border-color: rgba(var(--accent-rgb), 0.42);
             transform: scale(0.992);
         }
 
@@ -159,22 +156,7 @@
             border: 1px solid rgba(var(--accent-rgb), 0.35);
         }
 
-        /* 3. SAFE APPLE-GRADE SCROLL REVEAL (NEVER STAYS INVISIBLE) */
-        .apple-reveal {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            transition: opacity 0.65s var(--ease-ios), transform 0.65s var(--ease-ios);
-        }
-        .js-scroll-ready .apple-reveal.reveal-pending {
-            opacity: 0;
-            transform: translateY(20px) scale(0.985);
-        }
-        .js-scroll-ready .apple-reveal.reveal-visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        /* 3D Hero Portrait Stage — Contained Safely Inside Mobile & Desktop */
+        /* 3D Circular Orbiting Hero Portrait */
         .hero-3d-stage {
             perspective: 1200px;
             width: 100%;
@@ -189,22 +171,21 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Safe Orbit Radii that never overflow 320px screens */
         @keyframes float3DOrbit {
-            0%   { transform: translate3d(-102px, 12px, -22px) scale(0.84); z-index: 5; opacity: 0.85; }
-            25%  { transform: translate3d(0px, 32px, 42px) scale(1.06); z-index: 30; opacity: 1; }
-            50%  { transform: translate3d(102px, 12px, -22px) scale(0.84); z-index: 5; opacity: 0.85; }
-            75%  { transform: translate3d(0px, -8px, -50px) scale(0.74); z-index: 2; opacity: 0.65; }
-            100% { transform: translate3d(-102px, 12px, -22px) scale(0.84); z-index: 5; opacity: 0.85; }
+            0%   { transform: translate3d(-128px, -8px, -22px) scale(0.84); z-index: 5; opacity: 0.9; }
+            25%  { transform: translate3d(0px, -140px, 42px) scale(1.04); z-index: 30; opacity: 1; }
+            50%  { transform: translate3d(128px, -8px, -22px) scale(0.84); z-index: 5; opacity: 0.9; }
+            75%  { transform: translate3d(0px, 64px, -50px) scale(0.74); z-index: 2; opacity: 0.62; }
+            100% { transform: translate3d(-128px, -8px, -22px) scale(0.84); z-index: 5; opacity: 0.9; }
         }
 
         @media (max-width: 420px) {
             @keyframes float3DOrbit {
-                0%   { transform: translate3d(-84px, 10px, -18px) scale(0.82); z-index: 5; opacity: 0.85; }
-                25%  { transform: translate3d(0px, 26px, 36px) scale(1.04); z-index: 30; opacity: 1; }
-                50%  { transform: translate3d(84px, 10px, -18px) scale(0.82); z-index: 5; opacity: 0.85; }
-                75%  { transform: translate3d(0px, -6px, -45px) scale(0.74); z-index: 2; opacity: 0.65; }
-                100% { transform: translate3d(-84px, 10px, -18px) scale(0.82); z-index: 5; opacity: 0.85; }
+                0%   { transform: translate3d(-102px, -6px, -18px) scale(0.82); z-index: 5; opacity: 0.9; }
+                25%  { transform: translate3d(0px, -112px, 36px) scale(1.02); z-index: 30; opacity: 1; }
+                50%  { transform: translate3d(102px, -6px, -18px) scale(0.82); z-index: 5; opacity: 0.9; }
+                75%  { transform: translate3d(0px, 52px, -45px) scale(0.72); z-index: 2; opacity: 0.62; }
+                100% { transform: translate3d(-102px, -6px, -18px) scale(0.82); z-index: 5; opacity: 0.9; }
             }
         }
 
@@ -215,7 +196,7 @@
 
         .hero-3d-frame {
             background: var(--portrait-frame-bg);
-            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.65), 0 0 36px rgba(var(--accent-rgb), 0.22);
+            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.65), 0 0 36px rgba(var(--accent-rgb), 0.24);
             transform-style: preserve-3d;
             transition: transform 0.25s ease-out, box-shadow 0.35s ease;
         }
@@ -230,7 +211,7 @@
             height: 40px;
             border-radius: 9999px;
             background: var(--bg-surface);
-            border: 1.5px solid rgba(var(--accent-rgb), 0.55);
+            border: 1.5px solid rgba(var(--accent-rgb), 0.58);
             box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.65), 0 0 14px rgba(var(--accent-rgb), 0.25);
             display: flex;
             flex-direction: column;
@@ -240,44 +221,44 @@
             pointer-events: none;
         }
 
+        /* Large Auto-Scrolling 10-Photo 3D Showcase Carousel */
         .trio-card {
             background: var(--portrait-frame-bg);
-            border: 1.5px solid rgba(var(--accent-rgb), 0.38);
-            box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.45);
+            border: 2px solid rgba(var(--accent-rgb), 0.45);
+            box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.55);
             transition: transform 0.35s var(--ease-ios), border-color 0.3s ease, box-shadow 0.35s var(--ease-ios);
             cursor: pointer;
         }
 
         .trio-card:hover, .trio-card.trio-active {
-            transform: translateY(-4px) scale(1.06) !important;
+            transform: translateY(-6px) scale(1.05) !important;
             border-color: var(--accent);
-            box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.55), 0 0 20px rgba(var(--accent-rgb), 0.35);
+            box-shadow: 0 22px 42px -10px rgba(0, 0, 0, 0.68), 0 0 24px rgba(var(--accent-rgb), 0.45);
             z-index: 30 !important;
         }
 
-        /* 10-Photo Horizontal 3D Carousel Track */
         .photo-3d-strip {
             display: flex;
-            gap: 0.65rem;
+            gap: 0.9rem;
             overflow-x: auto;
-            scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
-            padding: 0.45rem 0.25rem;
+            padding: 0.7rem 0.35rem;
             width: 100%;
         }
         .photo-3d-strip::-webkit-scrollbar {
             display: none;
         }
         .photo-3d-slot {
-            scroll-snap-align: center;
-            flex: 0 0 62px;
-            height: 74px;
+            flex: 0 0 104px;
+            width: 104px;
+            height: 138px;
         }
         @media (min-width: 640px) {
             .photo-3d-slot {
-                flex: 0 0 70px;
-                height: 82px;
+                flex: 0 0 124px;
+                width: 124px;
+                height: 162px;
             }
         }
 
@@ -310,15 +291,13 @@
             }
         }
 
-        /* ===================================================================== */
-        /* SAKIR'S AI ASSISTANT — FULLY RESPONSIVE MOBILE & DESKTOP LAYOUT       */
-        /* ===================================================================== */
+        /* Sakir's AI Assistant Drawer */
         .ai-drawer-shell {
             position: fixed;
             z-index: 99999;
             background: var(--bg-surface);
             border: 1px solid rgba(var(--accent-rgb), 0.45);
-            box-shadow: 0 28px 70px -12px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 28px 70px -12px rgba(0, 0, 0, 0.78);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -354,7 +333,7 @@
             flex-shrink: 0;
             background: var(--bg-elevated);
             border-top: 1px solid var(--border-color);
-            max-height: 92px;
+            max-height: 94px;
             overflow-y: auto;
         }
 
@@ -392,16 +371,16 @@
 </head>
 <body class="antialiased selection:bg-amber-400 selection:text-black">
 
-    <!-- Top Apple-Style Scroll Progress Hairline -->
+    <!-- Top Scroll Progress Hairline -->
     <div id="top-scroll-hairline"></div>
 
-    <!-- Ambient Background Glow (Strictly pointer-events-none so clicks never block) -->
+    <!-- Ambient Background Glow -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div class="absolute -top-36 -left-36 w-[24rem] h-[24rem] rounded-full opacity-20 blur-3xl pointer-events-none" style="background: radial-gradient(circle, var(--accent), transparent 70%);"></div>
         <div class="absolute top-1/2 -right-36 w-[24rem] h-[24rem] rounded-full opacity-15 blur-3xl pointer-events-none" style="background: radial-gradient(circle, var(--accent), transparent 70%);"></div>
     </div>
 
-    <!-- Hidden File Inputs (Owner Only) -->
+    <!-- Hidden Owner File Inputs -->
     <input type="file" id="owner-single-slot-input" accept="image/*" class="hidden" onchange="handleSingleSlotUpload(event)">
     <input type="file" id="owner-multi-photo-input" accept="image/*" multiple class="hidden" onchange="handleMultiPhotoUpload(event)">
     <input type="file" id="owner-resume-input" accept=".pdf,.doc,.docx" class="hidden" onchange="handleResumeUpload(event)">
@@ -440,7 +419,8 @@
                             <div class="font-display font-bold text-sm text-theme-main truncate">Sakir Khan</div>
                             <div class="text-[11px] text-theme-sub truncate">MIS Executive • Data Quality • IT</div>
                             <div id="popover-role-pill" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-theme-sub">
-                                <i data-lucide="lock" class="w-2.5 h-2.5 text-accent"></i> Visitor View (Read Only)
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-accent"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <span>Visitor View (Read Only)</span>
                             </div>
                         </div>
                     </div>
@@ -448,7 +428,8 @@
                     <!-- Light / Dark Theme Switch -->
                     <div class="flex items-center justify-between px-1">
                         <span class="text-xs font-semibold text-theme-main flex items-center gap-2">
-                            <i data-lucide="sun-moon" class="w-4 h-4 text-accent"></i> Appearance Mode
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                            <span>Appearance Mode</span>
                         </span>
                         <button type="button" onclick="toggleLightDarkTheme()" class="px-3 py-1.5 rounded-full bg-accent-soft border-accent text-accent text-xs font-bold flex items-center gap-1.5 transition hover:scale-105">
                             <span id="popover-theme-label">Dark Mode</span>
@@ -478,7 +459,8 @@
                     <div class="p-3 rounded-2xl bg-theme-deep border border-theme flex items-center justify-between">
                         <div>
                             <div class="text-xs font-bold text-theme-main flex items-center gap-1.5">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent"></i> Developer Mode
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Developer Mode</span>
                             </div>
                             <div class="text-[10px] text-theme-sub">Owner PIN required to edit</div>
                         </div>
@@ -490,19 +472,19 @@
                     <!-- Owner-Only Quick Actions -->
                     <div id="popover-owner-actions" class="hidden space-y-1.5 pt-1 border-t border-theme">
                         <button type="button" onclick="toggleProfilePopover(); openOwnerSettings('profile');" class="w-full px-3 py-2 rounded-xl hover:bg-accent-soft text-left text-xs font-semibold text-theme-main flex items-center justify-between transition">
-                            <span class="flex items-center gap-2"><i data-lucide="camera" class="w-3.5 h-3.5 text-accent"></i> 10-Photo 3D Gallery &amp; Theme</span>
-                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-theme-sub"></i>
+                            <span>10-Photo 3D Gallery &amp; Theme</span>
+                            <span class="text-accent font-bold">→</span>
                         </button>
                         <button type="button" onclick="toggleProfilePopover(); openOwnerSettings('projects');" class="w-full px-3 py-2 rounded-xl hover:bg-accent-soft text-left text-xs font-semibold text-theme-main flex items-center justify-between transition">
-                            <span class="flex items-center gap-2"><i data-lucide="folder-plus" class="w-3.5 h-3.5 text-accent"></i> Manage Projects &amp; CV</span>
-                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-theme-sub"></i>
+                            <span>Manage Projects &amp; CV</span>
+                            <span class="text-accent font-bold">→</span>
                         </button>
                         <button type="button" onclick="toggleProfilePopover(); openOwnerSettings('insights');" class="w-full px-3 py-2 rounded-xl hover:bg-accent-soft text-left text-xs font-semibold text-theme-main flex items-center justify-between transition">
-                            <span class="flex items-center gap-2"><i data-lucide="bell" class="w-3.5 h-3.5 text-accent"></i> Notifications &amp; Visits</span>
+                            <span>Notifications &amp; Visits</span>
                             <span id="popover-notif-count" class="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold">0</span>
                         </button>
                         <button type="button" onclick="exportFinalPortfolioHtml()" class="w-full py-2 rounded-xl bg-accent text-xs font-extrabold flex items-center justify-center gap-1.5 shadow mt-1">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Final Site (index.html)
+                            <span>Export Final Site (index.html)</span>
                         </button>
                     </div>
                 </div>
@@ -520,14 +502,14 @@
             <!-- Right: Install App, Theme Switch & Resume -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button type="button" onclick="openInstallModal()" class="px-3 py-1.5 rounded-full bg-accent-soft border border-accent text-accent text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition">
-                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
                     <span>Install App</span>
                 </button>
-                <button type="button" onclick="toggleLightDarkTheme()" aria-label="Toggle Light or Dark Theme" class="w-8 h-8 rounded-full ios-glass text-theme-main flex items-center justify-center hover:border-accent transition">
-                    <i id="navbar-theme-icon" data-lucide="sun" class="w-4 h-4 text-accent"></i>
+                <button type="button" onclick="toggleLightDarkTheme()" aria-label="Toggle Light or Dark Theme" class="w-8 h-8 rounded-full ios-glass text-accent flex items-center justify-center hover:border-accent transition">
+                    <svg id="navbar-theme-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                 </button>
                 <button type="button" onclick="downloadCandidateResume()" class="hidden sm:flex px-3.5 py-1.5 rounded-full bg-accent text-xs font-extrabold items-center gap-1.5 shadow hover:scale-105 transition">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                     <span>Resume</span>
                 </button>
             </div>
@@ -544,12 +526,12 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 1. HERO SECTION: 3D CIRCULAR ORBIT PORTRAIT + 10-PHOTO 3D SHOWCASE    -->
+    <!-- 1. HERO SECTION: 3D CIRCULAR ORBIT PORTRAIT + 10-PHOTO 3D CAROUSEL    -->
     <!-- ===================================================================== -->
     <section id="overview" data-section="overview" class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-12 pb-12 sm:pb-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             <!-- Left Column: Headline & Quick Metrics -->
-            <div class="lg:col-span-4 space-y-5 text-center lg:text-left order-2 lg:order-1 apple-reveal">
+            <div class="lg:col-span-4 space-y-5 text-center lg:text-left order-2 lg:order-1">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 text-[11px] font-bold tracking-wide">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     OPEN TO MIS, DATA OPS &amp; IT ROLES
@@ -580,8 +562,8 @@
                 </div>
             </div>
 
-            <!-- Center Column: 3D Animated Circular Orbit Portrait + 10-Photo Owner Showcase -->
-            <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center space-y-5 w-full apple-reveal">
+            <!-- Center Column: 3D Animated Circular Orbit Portrait + Large Auto-Scrolling 10-Photo Showcase -->
+            <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center space-y-5 w-full">
                 <div id="hero-3d-tilt-container" class="hero-3d-stage relative pt-2 pb-10 flex flex-col items-center">
                     <!-- Circular Portrait with Rotating Gradient Border -->
                     <div id="hero-3d-card" class="hero-3d-frame relative w-52 h-52 sm:w-64 sm:h-64 rounded-full p-1.5 flex items-center justify-center">
@@ -614,33 +596,33 @@
 
                         <!-- Floating Dark-Gold Role Pill Badge -->
                         <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-slate-950/95 border border-amber-400/55 shadow-xl flex items-center gap-1.5 whitespace-nowrap">
-                            <i data-lucide="settings" class="w-3.5 h-3.5 text-accent animate-spin" style="animation-duration: 8s;"></i>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-accent animate-spin" style="animation-duration: 8s;"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
                             <span id="hero-card-caption" class="text-[10px] sm:text-[11px] font-extrabold text-amber-200 tracking-wide">MIS &amp; Data Ops Associate</span>
                         </div>
 
                         <!-- 3D Orbiting Floating Skill Icon Badges -->
-                        <div class="absolute inset-x-0 -bottom-5 h-16 pointer-events-none z-20" style="transform-style: preserve-3d;">
-                            <div class="orbit-skill-chip" style="animation-delay: 0s;" title="Advanced Excel &amp; MIS">
+                        <div class="absolute inset-0 pointer-events-none z-20" style="transform-style: preserve-3d;">
+                            <div class="orbit-skill-chip" style="animation-delay: 0s;">
                                 <span class="text-[9px] font-extrabold text-emerald-400 leading-none">XLS</span>
                                 <span class="text-[7px] text-theme-sub font-bold mt-0.5">MIS</span>
                             </div>
-                            <div class="orbit-skill-chip" style="animation-delay: -2s;" title="Python Automation">
+                            <div class="orbit-skill-chip" style="animation-delay: -2s;">
                                 <span class="text-[9px] font-extrabold text-amber-400 leading-none">PY</span>
                                 <span class="text-[7px] text-theme-sub font-bold mt-0.5">Code</span>
                             </div>
-                            <div class="orbit-skill-chip" style="animation-delay: -4s;" title="MySQL &amp; SQL Queries">
+                            <div class="orbit-skill-chip" style="animation-delay: -4s;">
                                 <span class="text-[9px] font-extrabold text-cyan-400 leading-none">SQL</span>
                                 <span class="text-[7px] text-theme-sub font-bold mt-0.5">Data</span>
                             </div>
-                            <div class="orbit-skill-chip" style="animation-delay: -6s;" title="Node.js &amp; Web Apps">
+                            <div class="orbit-skill-chip" style="animation-delay: -6s;">
                                 <span class="text-[9px] font-extrabold text-lime-400 leading-none">JS</span>
                                 <span class="text-[7px] text-theme-sub font-bold mt-0.5">Node</span>
                             </div>
-                            <div class="orbit-skill-chip" style="animation-delay: -8s;" title="L1 Desktop &amp; Windows Support">
+                            <div class="orbit-skill-chip" style="animation-delay: -8s;">
                                 <span class="text-[9px] font-extrabold text-blue-400 leading-none">IT</span>
                                 <span class="text-[7px] text-theme-sub font-bold mt-0.5">L1 Ops</span>
                             </div>
-                            <div class="orbit-skill-chip" style="animation-delay: -10s;" title="Video Editing &amp; Design">
+                            <div class="orbit-skill-chip" style="animation-delay: -10s;">
                                 <span class="text-[9px] font-extrabold text-rose-400 leading-none">VID</span>
                                 <span class="text-[7px] text-theme-sub font-bold mt-0.5">Edit</span>
                             </div>
@@ -648,50 +630,53 @@
                     </div>
 
                     <!-- Location Tag Below Orbit -->
-                    <div class="mt-8 text-xs font-semibold text-theme-sub flex items-center gap-1.5">
+                    <div class="mt-7 text-xs font-semibold text-theme-sub flex items-center gap-1.5">
                         <strong class="text-theme-main font-display">Sakir Khan</strong>
                         <span class="text-accent">•</span>
                         <span>Newtown, Kolkata</span>
                     </div>
                 </div>
 
-                <!-- 10-Card Interactive 3D Photo Showcase Strip -->
-                <div class="w-full max-w-[360px] mx-auto px-1">
-                    <div class="flex items-center justify-between mb-1.5 px-1">
+                <!-- Large Auto-Scrolling 10-Card 3D Photo Showcase Strip -->
+                <div class="w-full max-w-[480px] mx-auto px-1">
+                    <div class="flex items-center justify-between mb-2 px-1">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-theme-sub flex items-center gap-1.5">
-                            <i data-lucide="layers" class="w-3.5 h-3.5 text-accent"></i> 3D Photo Showcase (10 Slots)
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-accent"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            <span>3D Showcase (10 Slots)</span>
                         </span>
                         <div class="flex items-center gap-1.5">
+                            <button type="button" id="carousel-play-pill" onclick="toggleCarouselManualPause()" class="px-2 py-0.5 rounded-full bg-accent-soft border border-accent/40 text-[9px] font-extrabold text-accent uppercase tracking-wider">
+                                ● Auto
+                            </button>
                             <button type="button" onclick="scroll3DPhotoStrip(-1)" aria-label="Scroll Photos Left" class="w-6 h-6 rounded-full ios-glass text-theme-main flex items-center justify-center hover:border-accent transition">
-                                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                             </button>
                             <span id="active-photo-counter" class="text-[10px] font-mono text-accent font-bold">01 / 10</span>
                             <button type="button" onclick="scroll3DPhotoStrip(1)" aria-label="Scroll Photos Right" class="w-6 h-6 rounded-full ios-glass text-theme-main flex items-center justify-center hover:border-accent transition">
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
                             </button>
                         </div>
                     </div>
                     <div id="hero-3d-photo-strip" class="photo-3d-strip">
-                        <!-- Rendered dynamically for Slots 01 to 10 -->
+                        <!-- Rendered dynamically for Slots 01 to 10 (Seamless Auto-Scroll Loop) -->
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column: Executive Summary & Action CTAs -->
-            <div class="lg:col-span-4 order-3 space-y-5 text-center lg:text-left apple-reveal">
+            <!-- Right Column: Intro Bio & Primary CTAs -->
+            <div class="lg:col-span-4 space-y-5 text-center lg:text-left order-3">
                 <div class="ios-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <p class="text-sm sm:text-[15px] text-theme-sub leading-relaxed">
-                        <strong class="text-theme-main">24-year-old BCA Graduate (2025)</strong> &amp; Data Quality Associate at <strong class="text-theme-main">Tech Mahindra</strong>. Skilled in <span class="text-accent font-semibold">Advanced Excel MIS</span>, Python &amp; Node.js, MySQL, L1 Desktop Support, and Video Editing—ready to deliver accurate reporting and technical execution for your team.
+                        <strong class="text-theme-main">24-year-old BCA Graduate (2025)</strong> &amp; Data Quality Associate at <strong class="text-theme-main">Tech Mahindra</strong>. Skilled in <strong class="text-accent">Advanced Excel MIS</strong>, Python &amp; Node.js, MySQL, L1 Desktop Support, and Video Editing—ready to deliver accurate reporting and technical execution for your team.
                     </p>
 
                     <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5 pt-1">
-                        <button type="button" onclick="downloadCandidateResume()" class="flex-1 px-4 py-3 rounded-2xl bg-accent font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:scale-[1.02] transition">
-                            <i data-lucide="download" class="w-4 h-4"></i>
+                        <button type="button" onclick="downloadCandidateResume()" class="w-full px-5 py-3 rounded-2xl bg-accent font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:scale-[1.02] transition">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                             <span>Download Resume</span>
                         </button>
-                        <a href="#projects" class="flex-1 px-4 py-3 rounded-2xl ios-glass border-theme hover:border-accent text-theme-main font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                            <i data-lucide="folder-kanban" class="w-4 h-4 text-accent"></i>
-                            <span>View Excel &amp; Code</span>
+                        <a href="#projects" class="w-full px-5 py-3 rounded-2xl ios-glass border-accent text-theme-main font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:scale-[1.02] transition">
+                            <span>View Excel &amp; Code Work</span>
                         </a>
                     </div>
                 </div>
@@ -700,14 +685,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 2. ABOUT ME SECTION (Clean Apple Bento — Full Dossier in Sakir's AI)  -->
+    <!-- 2. ABOUT ME SECTION                                                   -->
     <!-- ===================================================================== -->
-    <section id="about" data-section="about" class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 apple-reveal">
+    <section id="about" data-section="about" class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
         <div class="ios-card rounded-[2rem] p-6 sm:p-10 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">Candidate Profile</span>
                 <button type="button" onclick="openAiWithTopic('About Sakir Khan')" class="px-3.5 py-1.5 rounded-full bg-accent-soft border border-accent text-accent text-xs font-bold flex items-center gap-1.5 hover:scale-105 transition">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
                     <span>Ask Sakir's AI About Me</span>
                 </button>
             </div>
@@ -744,7 +729,7 @@
     <!-- ===================================================================== -->
     <!-- 3. PROJECTS & FILES (HORIZONTAL SMOOTH-SCROLL SHOWCASE)               -->
     <!-- ===================================================================== -->
-    <section id="projects" data-section="projects" class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-6 apple-reveal">
+    <section id="projects" data-section="projects" class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
                 <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">Verified Work &amp; Files</span>
@@ -753,23 +738,21 @@
 
             <div class="flex items-center gap-2">
                 <button type="button" id="projects-owner-add-btn" onclick="openOwnerSettings('projects')" class="hidden px-3.5 py-2 rounded-full bg-accent text-xs font-extrabold items-center gap-1.5 shadow">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Project / File
+                    <span>+ Add Project / File</span>
                 </button>
                 <button type="button" onclick="scrollProjects(-1)" aria-label="Previous Project" class="w-10 h-10 rounded-full ios-glass text-theme-main flex items-center justify-center hover:border-accent transition">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 </button>
                 <button type="button" onclick="scrollProjects(1)" aria-label="Next Project" class="w-10 h-10 rounded-full ios-glass text-theme-main flex items-center justify-center hover:border-accent transition">
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
             </div>
         </div>
 
-        <!-- Scroll Progress Bar -->
         <div class="w-full h-1.5 rounded-full bg-theme-deep overflow-hidden">
             <div id="project-scroll-progress" class="h-full bg-accent rounded-full transition-all duration-150" style="width: 30%;"></div>
         </div>
 
-        <!-- Horizontal Project Track -->
         <div id="project-track" class="project-track">
             <!-- Rendered Dynamically by JS -->
         </div>
@@ -778,7 +761,7 @@
     <!-- ===================================================================== -->
     <!-- 4. TECH & MIS STACK                                                   -->
     <!-- ===================================================================== -->
-    <section id="skills" data-section="skills" class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-6 apple-reveal">
+    <section id="skills" data-section="skills" class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-6">
         <div>
             <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">Core Capabilities</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-theme-main mt-1">Tech, MIS &amp; Operations Stack</h2>
@@ -787,7 +770,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="ios-card rounded-3xl p-5 space-y-3">
                 <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
-                    <i data-lucide="table-2" class="w-5 h-5"></i>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
                 </div>
                 <h3 class="font-display font-bold text-base text-theme-main">MIS &amp; Advanced Excel</h3>
                 <p class="text-xs text-theme-sub leading-relaxed">XLOOKUP, INDEX-MATCH, SUMIFS, PivotTables, Power Query, Conditional Formatting, TAT &amp; SLA KPI Dashboards.</p>
@@ -795,7 +778,7 @@
 
             <div class="ios-card rounded-3xl p-5 space-y-3">
                 <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
-                    <i data-lucide="database" class="w-5 h-5"></i>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
                 </div>
                 <h3 class="font-display font-bold text-base text-theme-main">Python, Node.js &amp; SQL</h3>
                 <p class="text-xs text-theme-sub leading-relaxed">MySQL joins &amp; data validation queries, Python Pandas CSV/Excel automation scripts, Node.js REST APIs &amp; modern HTML/JS.</p>
@@ -803,7 +786,7 @@
 
             <div class="ios-card rounded-3xl p-5 space-y-3">
                 <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
-                    <i data-lucide="monitor-check" class="w-5 h-5"></i>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/><path d="m9 10 2 2 4-4"/></svg>
                 </div>
                 <h3 class="font-display font-bold text-base text-theme-main">L1 Desktop &amp; DQ Ops</h3>
                 <p class="text-xs text-theme-sub leading-relaxed">Tech Mahindra UIDAI Aadhaar Data Quality auditing, Windows CMD diagnostics (`ipconfig`, `sfc`, `DISM`), DNS/VPN &amp; ticketing.</p>
@@ -811,7 +794,7 @@
 
             <div class="ios-card rounded-3xl p-5 space-y-3">
                 <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center">
-                    <i data-lucide="clapperboard" class="w-5 h-5"></i>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 6 4-6 4V8Z"/></svg>
                 </div>
                 <h3 class="font-display font-bold text-base text-theme-main">Video &amp; Visual Design</h3>
                 <p class="text-xs text-theme-sub leading-relaxed">Corporate &amp; social video editing with Kdenlive, UI wireframing in Figma, Canva presentations &amp; Photopea graphics.</p>
@@ -822,7 +805,7 @@
     <!-- ===================================================================== -->
     <!-- 5. CONTACT & DIRECT RECRUITER INTERVIEW FORM (WEB3FORMS LIVE)         -->
     <!-- ===================================================================== -->
-    <section id="contact" data-section="contact" class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 apple-reveal">
+    <section id="contact" data-section="contact" class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
         <div class="ios-card rounded-[2rem] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-5 space-y-4">
                 <span class="text-xs font-mono uppercase tracking-widest text-accent font-bold">Direct Hiring Desk</span>
@@ -833,11 +816,11 @@
 
                 <div class="space-y-2.5 pt-2 text-xs">
                     <a href="mailto:mrsakirkhan.work@gmail.com" class="p-3.5 rounded-2xl bg-theme-deep border border-theme flex items-center gap-3 hover:border-accent transition">
-                        <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0"></i>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accent shrink-0"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                         <span class="font-semibold text-theme-main truncate">mrsakirkhan.work@gmail.com</span>
                     </a>
-                    <a href="https://wa.me/919593269481?text=Hi%20Sakir%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity." target="_blank" rel="noopener noreferrer" class="relative z-30 pointer-events-auto p-3.5 rounded-2xl bg-theme-deep border border-theme flex items-center gap-3 hover:border-emerald-400 transition">
-                        <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                    <a href="https://wa.me/919593269481?text=Hi%20Sakir%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity." onclick="handleWhatsAppRedirect(event)" target="_blank" rel="noopener noreferrer" class="relative z-30 pointer-events-auto p-3.5 rounded-2xl bg-theme-deep border border-theme flex items-center gap-3 hover:border-emerald-400 transition">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400 shrink-0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                         <span class="font-semibold text-theme-main">+91 9593269481 (Call / WhatsApp)</span>
                     </a>
                 </div>
@@ -872,7 +855,7 @@
                 </div>
 
                 <button type="submit" id="hr-submit-btn" class="w-full py-3.5 rounded-2xl bg-accent font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:scale-[1.01] transition cursor-pointer">
-                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                     <span>Send Interview Invite to Sakir</span>
                 </button>
 
@@ -882,11 +865,10 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 6. STRUCTURED EXECUTIVE FOOTER (SAKIR KHAN EDITION)                   -->
+    <!-- 6. STRUCTURED EXECUTIVE FOOTER (ALL 6 INLINE SVG ICONS GUARANTEED)    -->
     <!-- ===================================================================== -->
     <footer class="relative z-20 w-full border-t border-theme bg-theme-deep/95 pt-12 pb-28 sm:pb-14 px-5 sm:px-8">
         <div class="max-w-6xl mx-auto space-y-10">
-            <!-- Brand Header + Bio + Circular Social Icons -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-6 space-y-4">
                     <div class="flex items-center gap-3.5">
@@ -904,25 +886,31 @@
                         MIS Executive, Data Quality Associate at Tech Mahindra &amp; Web/Python Developer based in Newtown, Kolkata. Delivering error-free reporting &amp; automation.
                     </p>
 
-                    <!-- Circular Social & Contact Icon Row -->
+                    <!-- Circular Social & Contact Icon Row (Pure Inline SVGs — 100% Visible Always) -->
                     <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                        <a href="https://github.com/sakirkhan00" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
-                            <i data-lucide="github" class="w-4 h-4"></i>
+                        <!-- 1. GitHub -->
+                        <a href="https://github.com/sakirkhan00" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                         </a>
-                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
-                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        <!-- 2. LinkedIn -->
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                         </a>
-                        <a href="mailto:mrsakirkhan.work@gmail.com" aria-label="Email" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
-                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        <!-- 3. Email -->
+                        <a href="mailto:mrsakirkhan.work@gmail.com" aria-label="Email" title="Email Sakir" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                         </a>
-                        <a href="https://wa.me/919593269481?text=Hi%20Sakir%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="relative z-30 pointer-events-auto w-10 h-10 rounded-full ios-glass border-theme hover:border-emerald-400 text-theme-main hover:text-emerald-400 flex items-center justify-center transition hover:-translate-y-0.5">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <!-- 4. WhatsApp -->
+                        <a href="https://wa.me/919593269481?text=Hi%20Sakir%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity." onclick="handleWhatsAppRedirect(event)" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp Chat" class="relative z-30 pointer-events-auto w-10 h-10 rounded-full ios-glass border-theme hover:border-emerald-400 text-theme-main hover:text-emerald-400 flex items-center justify-center transition hover:-translate-y-0.5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                         </a>
-                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-rose-400 text-theme-main hover:text-rose-400 flex items-center justify-center transition hover:-translate-y-0.5">
-                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        <!-- 5. Phone Call -->
+                        <a href="tel:+919593269481" aria-label="Phone Call" title="Call +91 9593269481" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                         </a>
-                        <a href="#overview" aria-label="Portfolio Home" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
-                            <i data-lucide="globe" class="w-4 h-4"></i>
+                        <!-- 6. Portfolio / Globe -->
+                        <a href="#overview" aria-label="Portfolio Home" title="Back to Top" class="w-10 h-10 rounded-full ios-glass border-theme hover:border-accent text-theme-main hover:text-accent flex items-center justify-center transition hover:-translate-y-0.5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                         </a>
                     </div>
                 </div>
@@ -958,7 +946,7 @@
                         <div>
                             <button type="button" onclick="scrollToContactAndFocus()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-accent-soft border border-accent text-accent font-bold text-xs hover:scale-105 transition cursor-pointer">
                                 <span>Send a message</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" x2="17" y1="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                             </button>
                         </div>
                     </div>
@@ -973,12 +961,12 @@
                 </div>
 
                 <div class="flex items-center gap-2.5 self-start sm:self-auto relative z-30 pointer-events-auto">
-                    <a href="https://wa.me/919593269481?text=Hi%20Sakir%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="relative z-30 pointer-events-auto px-3.5 py-2 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg hover:scale-105 transition">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <a href="https://wa.me/919593269481?text=Hi%20Sakir%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity." onclick="handleWhatsAppRedirect(event)" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="relative z-30 pointer-events-auto px-3.5 py-2 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg hover:scale-105 transition">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                         <span>WhatsApp</span>
                     </a>
                     <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to Top" class="w-10 h-10 rounded-full bg-accent flex items-center justify-center shadow-lg hover:scale-105 transition cursor-pointer">
-                        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" x2="12" y1="19" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
                     </button>
                 </div>
             </div>
@@ -986,17 +974,17 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- FLOATING EXECUTIVE AI CO-PILOT ("Ask Sakir's AI") — 100% CLICKABLE    -->
+    <!-- FLOATING EXECUTIVE AI CO-PILOT ("Ask Sakir's AI")                     -->
     <!-- ===================================================================== -->
-    <div id="ai-floating-root" style="position: fixed; bottom: 18px; right: 18px; z-index: 9998; pointer-events: auto;">
+    <div id="ai-floating-root" style="position: fixed; bottom: 16px; right: 16px; z-index: 9998; pointer-events: auto; max-width: calc(100vw - 32px);">
         <button type="button" id="ask-sakir-ai-btn" onclick="toggleAiDrawer()" aria-label="Open Sakir's AI Assistant" style="pointer-events: auto;" class="px-4 sm:px-5 py-3 rounded-full bg-accent font-extrabold text-xs sm:text-sm shadow-2xl flex items-center gap-2 transition hover:scale-105 active:scale-95 ring-2 ring-amber-300/40 cursor-pointer">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Ask Sakir's AI</span>
-            <span class="px-1.5 py-0.5 rounded-full bg-black/20 text-[9px] font-extrabold uppercase">Pro</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+            <span class="whitespace-nowrap">Ask Sakir's AI</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-black/20 text-[9px] font-extrabold uppercase shrink-0">Pro</span>
         </button>
     </div>
 
-    <!-- Full-Screen on Mobile (100dvh, Opaque Background), Floating Card on Desktop -->
+    <!-- Full-Screen on Mobile (100dvh), Floating Card on Desktop -->
     <div id="ai-drawer" class="hidden ai-drawer-shell">
         <!-- AI Header -->
         <div class="px-3.5 py-3 border-b border-theme flex items-center justify-between gap-2 shrink-0" style="background: var(--bg-elevated); padding-top: max(12px, env(safe-area-inset-top));">
@@ -1016,14 +1004,14 @@
                     EN-IN
                 </button>
                 <button type="button" id="voice-tts-btn" onclick="toggleVoiceOutput()" title="Toggle Voice Speaker" class="px-2.5 h-8 rounded-full bg-accent text-[11px] font-bold flex items-center gap-1 transition">
-                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                     <span id="voice-tts-label" class="hidden sm:inline">Voice ON</span>
                 </button>
                 <button type="button" onclick="resetAiWelcomeMessage()" title="Reset Chat" class="w-8 h-8 rounded-full bg-white/10 text-theme-sub hover:text-theme-main flex items-center justify-center transition">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 </button>
                 <button type="button" onclick="toggleAiDrawer()" title="Close" class="w-8 h-8 rounded-full bg-red-500/20 text-red-400 hover:bg-red-500/30 flex items-center justify-center transition">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
                 </button>
             </div>
         </div>
@@ -1053,11 +1041,11 @@
         <!-- Safe-Area Fitted Input + Mic + Send Bar -->
         <form onsubmit="handleAiForm(event)" class="ai-input-bar">
             <button type="button" id="mic-btn" onclick="toggleVoiceRecognition()" title="Tap to Speak" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent-soft text-accent flex items-center justify-center shrink-0 transition">
-                <i data-lucide="mic" class="w-4 h-4"></i>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
             </button>
             <input id="ai-input" type="text" placeholder="Ask About Sakir, Excel, IT..." style="min-width: 0; flex: 1;" class="bg-white/5 border border-theme rounded-full px-3.5 py-2 text-xs text-theme-main focus:outline-none focus:border-accent">
             <button type="submit" title="Send" class="w-9 h-9 rounded-full bg-accent flex items-center justify-center shrink-0 transition hover:scale-105">
-                <i data-lucide="send" class="w-4 h-4"></i>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
         </form>
     </div>
@@ -1068,11 +1056,11 @@
     <div id="owner-pin-modal" class="hidden fixed inset-0 z-[100000] bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
         <div id="owner-pin-card" class="ios-glass rounded-3xl max-w-sm w-full p-6 space-y-4 border-accent shadow-2xl">
             <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1">
-                    <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Owner Access Only
+                <span class="px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 text-[10px] font-extrabold uppercase tracking-wider">
+                    Owner Access Only
                 </span>
                 <button type="button" onclick="closeOwnerPinModal()" class="w-8 h-8 rounded-full bg-white/10 text-theme-sub flex items-center justify-center">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
                 </button>
             </div>
 
@@ -1106,14 +1094,14 @@
                     <h3 class="font-display text-xl font-bold text-theme-main">Sakir's Owner Control &amp; 10-Photo Studio</h3>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="exportFinalPortfolioHtml()" class="px-3.5 py-2 rounded-xl bg-accent text-xs font-extrabold flex items-center gap-1.5 shadow">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Final Site (index.html)
+                    <button type="button" onclick="exportFinalPortfolioHtml()" class="px-3.5 py-2 rounded-xl bg-accent text-xs font-extrabold shadow">
+                        Export Final Site (index.html)
                     </button>
                     <button type="button" onclick="lockDeveloperMode()" class="px-3 py-2 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold">
                         Lock
                     </button>
                     <button type="button" onclick="closeOwnerSettings()" class="w-9 h-9 rounded-full bg-white/10 text-theme-main flex items-center justify-center">
-                        <i data-lucide="x" class="w-4 h-4"></i>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
                     </button>
                 </div>
             </div>
@@ -1137,8 +1125,8 @@
                             <p class="text-[11px] text-theme-sub">Slot 01 sets your top-left Profile Avatar &amp; default Hero Portrait. Upload up to 10 photos.</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="document.getElementById('owner-multi-photo-input').click()" class="px-3.5 py-1.5 rounded-xl bg-accent text-xs font-extrabold flex items-center gap-1.5 shadow">
-                                <i data-lucide="images" class="w-3.5 h-3.5"></i> Batch Upload (Up to 10)
+                            <button type="button" onclick="document.getElementById('owner-multi-photo-input').click()" class="px-3.5 py-1.5 rounded-xl bg-accent text-xs font-extrabold shadow">
+                                Batch Upload (Up to 10)
                             </button>
                             <button type="button" onclick="clearAllGalleryPhotos()" class="px-3 py-1.5 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold">
                                 Clear All
@@ -1226,23 +1214,19 @@
                     </div>
                 </div>
                 <button type="button" onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-white/10 text-theme-sub flex items-center justify-center">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
                 </button>
             </div>
 
-            <!-- Direct Action Buttons for Android & Laptop -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button type="button" onclick="triggerAppInstall('android')" class="p-3.5 rounded-2xl bg-accent font-extrabold text-xs flex items-center justify-center gap-2 shadow hover:scale-[1.02] transition">
-                    <i data-lucide="smartphone" class="w-4 h-4"></i>
                     <span>Install / Download for Android</span>
                 </button>
                 <button type="button" onclick="triggerAppInstall('desktop')" class="p-3.5 rounded-2xl ios-glass border-accent text-accent font-extrabold text-xs flex items-center justify-center gap-2 hover:scale-[1.02] transition">
-                    <i data-lucide="laptop" class="w-4 h-4"></i>
                     <span>Install / Download for Laptop</span>
                 </button>
             </div>
 
-            <!-- Step-by-Step Instructions for All Devices -->
             <div class="space-y-2.5 text-xs">
                 <div class="p-3.5 rounded-2xl bg-theme-deep border border-theme space-y-1">
                     <div class="flex items-center justify-between">
@@ -1278,9 +1262,9 @@
     </div>
 
     <!-- iOS Floating Toast -->
-    <div id="ios-toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[100001] ios-glass border-accent px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold text-theme-main flex items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-accent"></i>
-        <span id="ios-toast-msg">Updated!</span>
+    <div id="ios-toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[100001] ios-glass border-accent px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold text-theme-main flex items-center gap-2 max-w-[92vw]">
+        <span class="text-accent font-extrabold">✓</span>
+        <span id="ios-toast-msg" class="truncate">Updated!</span>
     </div>
 
     <!-- ===================================================================== -->
@@ -1339,7 +1323,7 @@
     </script>
 
     <script>
-        const STORAGE_KEY = "sakir_portfolio_owner_v4";
+        const STORAGE_KEY = "sakir_portfolio_owner_v5";
         let state = loadState();
         let isDeveloperUnlocked = false;
         let pendingUploadSlotIndex = 0;
@@ -1386,105 +1370,38 @@
             applyThemeAppearance();
             syncStateToUI();
             init3DHeroCardTilt();
+            initAutoScrolling3DCarousel();
             initHorizontalProjectTrack();
             initScrollReactiveNavbar();
-            initAppleScrollReveal();
+            initSpeechSynthesisVoices();
             setupDynamicAppManifest();
             resetAiWelcomeMessage();
-            lucide.createIcons();
         });
 
         // =====================================================================
-        // SMOOTH NAVIGATION TO CONTACT ("Send a message" Footer Button Fix)
-        // =====================================================================
-        function scrollToContactAndFocus() {
-            const contactSec = document.getElementById("contact");
-            const nameInput = document.getElementById("hr-name");
-            if (contactSec) {
-                contactSec.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-            if (nameInput) {
-                setTimeout(() => {
-                    nameInput.focus({ preventScroll: true });
-                }, 480);
-            }
-        }
-
-        // =====================================================================
-        // APPLE-GRADE SCROLL REVEAL (SAFE FALLBACK GUARANTEED)
-        // =====================================================================
-        function initAppleScrollReveal() {
-            const elements = document.querySelectorAll(".apple-reveal");
-            if (!elements.length) return;
-
-            if ("IntersectionObserver" in window) {
-                document.documentElement.classList.add("js-scroll-ready");
-                elements.forEach((el) => {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top < window.innerHeight * 0.92) {
-                        el.classList.add("reveal-visible");
-                    } else {
-                        el.classList.add("reveal-pending");
-                    }
-                });
-
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.remove("reveal-pending");
-                            entry.target.classList.add("reveal-visible");
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
-
-                elements.forEach((el) => {
-                    if (el.classList.contains("reveal-pending")) {
-                        observer.observe(el);
-                    }
-                });
-
-                // Guaranteed safety fallback so no section ever stays hidden
-                setTimeout(() => {
-                    elements.forEach((el) => {
-                        el.classList.remove("reveal-pending");
-                        el.classList.add("reveal-visible");
-                    });
-                }, 800);
-            }
-        }
-
-        // =====================================================================
-        // THEME & APPEARANCE
+        // THEME & 3D HERO TILT
         // =====================================================================
         function applyThemeAppearance() {
             document.documentElement.setAttribute("data-theme", state.themeMode || "dark");
             document.documentElement.setAttribute("data-accent", state.accentPreset || "gold");
-            const label = document.getElementById("popover-theme-label");
-            if (label) label.textContent = state.themeMode === "light" ? "Light Mode" : "Dark Mode";
-            const icon = document.getElementById("navbar-theme-icon");
-            if (icon) {
-                icon.setAttribute("data-lucide", state.themeMode === "light" ? "moon" : "sun");
-                lucide.createIcons();
-            }
+            const lbl = document.getElementById("popover-theme-label");
+            if (lbl) lbl.textContent = state.themeMode === "light" ? "Light Mode" : "Dark Mode";
         }
 
         function toggleLightDarkTheme() {
             state.themeMode = state.themeMode === "dark" ? "light" : "dark";
             persistState();
             applyThemeAppearance();
+            showIosToast(`Switched to ${state.themeMode === "light" ? "Light" : "Dark"} Mode`);
         }
 
         function setAccentPreset(preset) {
             state.accentPreset = preset;
             persistState();
             applyThemeAppearance();
-            showIosToast(`Theme updated to ${preset.toUpperCase()}`);
+            showIosToast(`Theme color set to ${preset.toUpperCase()}`);
         }
 
-        // =====================================================================
-        // 3D INTERACTIVE PORTRAIT & 10-PHOTO SHOWCASE (STRICT OWNER LOCKED)
-        // =====================================================================
         function init3DHeroCardTilt() {
             const container = document.getElementById("hero-3d-tilt-container");
             const card = document.getElementById("hero-3d-card");
@@ -1494,12 +1411,67 @@
                 const rect = container.getBoundingClientRect();
                 const x = (e.clientX - rect.left) / rect.width - 0.5;
                 const y = (e.clientY - rect.top) / rect.height - 0.5;
-                card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
             });
 
             container.addEventListener("mouseleave", () => {
-                card.style.transform = "rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)";
+                card.style.transform = "rotateY(0deg) rotateX(0deg)";
             });
+        }
+
+        // =====================================================================
+        // LARGE AUTO-SCROLLING 10-PHOTO 3D SHOWCASE CAROUSEL (PAUSE/RESUME)
+        // =====================================================================
+        let carouselRafId = null;
+        let carouselHoverPaused = false;
+        let carouselClickPaused = false;
+        let carouselManualPaused = false;
+
+        function updateCarouselStatusPill() {
+            const pill = document.getElementById("carousel-play-pill");
+            if (!pill) return;
+            const isPaused = carouselHoverPaused || carouselClickPaused || carouselManualPaused;
+            pill.textContent = isPaused ? "❚❚ Paused" : "● Auto";
+        }
+
+        function toggleCarouselManualPause() {
+            carouselManualPaused = !carouselManualPaused;
+            carouselClickPaused = false;
+            updateCarouselStatusPill();
+        }
+
+        function initAutoScrolling3DCarousel() {
+            const strip = document.getElementById("hero-3d-photo-strip");
+            if (!strip) return;
+
+            strip.addEventListener("mouseenter", () => {
+                carouselHoverPaused = true;
+                updateCarouselStatusPill();
+            });
+
+            strip.addEventListener("mouseleave", () => {
+                carouselHoverPaused = false;
+                carouselClickPaused = false;
+                updateCarouselStatusPill();
+            });
+
+            if (carouselRafId) cancelAnimationFrame(carouselRafId);
+
+            let lastTime = performance.now();
+            function step(now) {
+                const dt = now - lastTime;
+                lastTime = now;
+                const isPaused = carouselHoverPaused || carouselClickPaused || carouselManualPaused;
+                if (!isPaused && strip.scrollWidth > strip.clientWidth) {
+                    const halfPoint = strip.scrollWidth / 2;
+                    strip.scrollLeft += Math.max(0.45, dt * 0.04);
+                    if (strip.scrollLeft >= halfPoint) {
+                        strip.scrollLeft -= halfPoint;
+                    }
+                }
+                carouselRafId = requestAnimationFrame(step);
+            }
+            carouselRafId = requestAnimationFrame(step);
         }
 
         function renderHero3DPhotoStrip() {
@@ -1511,30 +1483,41 @@
                 "Analytics", "Presentation", "Casual", "Team", "Highlight"
             ];
 
-            strip.innerHTML = Array.from({ length: 10 }, (_, idx) => {
-                const src = state.galleryPhotos[idx] || "";
-                const numStr = String(idx + 1).padStart(2, "0");
-                const isActive = (state.activeTrioIndex || 0) === idx;
-                const tiltClass = idx % 2 === 0 ? "-rotate-2" : "rotate-2";
+            const items = [];
+            for (let loop = 0; loop < 2; loop++) {
+                for (let idx = 0; idx < 10; idx++) {
+                    const src = state.galleryPhotos[idx] || "";
+                    const numStr = String(idx + 1).padStart(2, "0");
+                    const isActive = (state.activeTrioIndex || 0) === idx;
+                    const tiltClass = idx % 2 === 0 ? "-rotate-1" : "rotate-1";
 
-                return `
-                    <button type="button" onclick="selectHeroTrioPhoto(${idx})" id="trio-btn-${idx}" class="photo-3d-slot trio-card ${isActive ? "trio-active" : tiltClass} relative rounded-2xl overflow-hidden focus:outline-none">
-                        ${src
-                            ? `<img src="${src}" alt="Photo ${numStr}" class="w-full h-full object-cover object-top">`
-                            : `<div class="w-full h-full flex flex-col items-center justify-center text-white p-1.5">
-                                   <span class="font-display font-extrabold text-xs text-accent">${numStr}</span>
-                                   <span class="text-[8px] text-slate-300 mt-0.5 truncate max-w-full">${labels[idx]}</span>
-                               </div>`
-                        }
-                        <span class="absolute bottom-1 left-1 px-1.5 py-0.2 rounded bg-black/75 text-[8px] font-bold text-white">${numStr}</span>
-                    </button>
-                `;
-            }).join("");
+                    items.push(`
+                        <button type="button" onclick="handleCarouselCardClick(${idx})" data-slot-idx="${idx}" class="photo-3d-slot trio-card ${isActive ? "trio-active" : tiltClass} relative rounded-2xl overflow-hidden focus:outline-none">
+                            ${src
+                                ? `<img src="${src}" alt="Photo ${numStr}" class="w-full h-full object-cover object-top">`
+                                : `<div class="w-full h-full flex flex-col items-center justify-center text-white p-2">
+                                       <span class="font-display font-extrabold text-lg sm:text-xl text-accent">${numStr}</span>
+                                       <span class="text-[10px] sm:text-[11px] text-slate-300 mt-1 font-semibold truncate max-w-full">${labels[idx]}</span>
+                                   </div>`
+                            }
+                            <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-md bg-black/80 text-[10px] font-extrabold text-white border border-white/15">${numStr}</span>
+                        </button>
+                    `);
+                }
+            }
+            strip.innerHTML = items.join("");
+            updateCarouselStatusPill();
+        }
+
+        function handleCarouselCardClick(idx) {
+            carouselClickPaused = true;
+            updateCarouselStatusPill();
+            selectHeroTrioPhoto(idx);
         }
 
         function scroll3DPhotoStrip(dir) {
             const strip = document.getElementById("hero-3d-photo-strip");
-            if (strip) strip.scrollBy({ left: dir * 200, behavior: "smooth" });
+            if (strip) strip.scrollBy({ left: dir * 250, behavior: "smooth" });
         }
 
         function selectHeroTrioPhoto(index) {
@@ -1560,15 +1543,14 @@
             const counterEl = document.getElementById("active-photo-counter");
             if (counterEl) counterEl.textContent = `${numStr} / 10`;
 
-            Array.from({ length: 10 }, (_, i) => {
-                const btn = document.getElementById(`trio-btn-${i}`);
-                if (btn) {
-                    btn.classList.toggle("trio-active", i === safeIdx);
-                    if (i === safeIdx) {
-                        btn.classList.remove("-rotate-2", "rotate-2");
-                    } else {
-                        btn.classList.add(i % 2 === 0 ? "-rotate-2" : "rotate-2");
-                    }
+            document.querySelectorAll("[data-slot-idx]").forEach((btn) => {
+                const slotIdx = Number(btn.getAttribute("data-slot-idx"));
+                const isMatch = slotIdx === safeIdx;
+                btn.classList.toggle("trio-active", isMatch);
+                if (isMatch) {
+                    btn.classList.remove("-rotate-1", "rotate-1");
+                } else {
+                    btn.classList.add(slotIdx % 2 === 0 ? "-rotate-1" : "rotate-1");
                 }
             });
 
@@ -1719,10 +1701,10 @@
                     <div class="pt-2 border-t border-theme flex items-center justify-between gap-2">
                         ${p.fileDataUrl
                             ? `<a href="${p.fileDataUrl}" download="${escapeHtml(p.fileName || "Project_File")}" class="px-3.5 py-2 rounded-xl bg-accent text-xs font-extrabold flex items-center gap-1.5 shadow">
-                                   <i data-lucide="download" class="w-3.5 h-3.5"></i> Download ${escapeHtml(p.fileName || "File")}
+                                   <span>Download ${escapeHtml(p.fileName || "File")}</span>
                                </a>`
                             : `<button type="button" onclick="openAiWithTopic('Tell me about Sakir\\'s project: ${escapeHtml(p.title).replace(/'/g, "")}')" class="px-3.5 py-2 rounded-xl ios-glass border-accent text-accent text-xs font-bold flex items-center gap-1.5">
-                                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ask AI Details
+                                   <span>Ask AI Details</span>
                                </button>`
                         }
                     </div>
@@ -1741,7 +1723,6 @@
                     </div>
                 `).join("");
             }
-            lucide.createIcons();
         }
 
         function handleProjectFileSelected(e) {
@@ -1864,10 +1845,7 @@
         // =====================================================================
         function toggleProfilePopover() {
             const pop = document.getElementById("profile-popover");
-            if (pop) {
-                pop.classList.toggle("hidden");
-                lucide.createIcons();
-            }
+            if (pop) pop.classList.toggle("hidden");
         }
 
         function handleDeveloperModeClick() {
@@ -1885,7 +1863,6 @@
             document.getElementById("owner-pin-input").value = "";
             document.getElementById("owner-pin-modal").classList.remove("hidden");
             setTimeout(() => document.getElementById("owner-pin-input").focus(), 100);
-            lucide.createIcons();
         }
 
         function closeOwnerPinModal() {
@@ -1922,7 +1899,6 @@
             if (!isDeveloperUnlocked) return openOwnerPinModal();
             document.getElementById("owner-settings-modal").classList.remove("hidden");
             switchOwnerTab(tabName || "profile");
-            lucide.createIcons();
         }
 
         function closeOwnerSettings() {
@@ -1940,7 +1916,6 @@
             });
             const panel = document.getElementById(`owner-tab-${tabName}`);
             if (panel) panel.classList.remove("hidden");
-            lucide.createIcons();
         }
 
         function syncStateToUI() {
@@ -1979,8 +1954,8 @@
             const devBtn = document.getElementById("dev-mode-toggle-btn");
             if (rolePill && devBtn) {
                 rolePill.innerHTML = isDeveloperUnlocked
-                    ? `<i data-lucide="unlock" class="w-2.5 h-2.5 text-emerald-400"></i> Owner Unlocked (Full Access)`
-                    : `<i data-lucide="lock" class="w-2.5 h-2.5 text-accent"></i> Visitor View (Read Only)`;
+                    ? `<span class="text-emerald-400 font-bold">● Owner Unlocked (Full Access)</span>`
+                    : `<span>🔒 Visitor View (Read Only)</span>`;
                 devBtn.textContent = isDeveloperUnlocked ? "Open Hub" : "Unlock";
             }
 
@@ -1990,7 +1965,6 @@
                     ? `Uploaded File: ${state.resumeFileName}`
                     : "Default printable/downloadable CV active.";
             }
-            lucide.createIcons();
         }
 
         function exportFinalPortfolioHtml() {
@@ -2012,8 +1986,24 @@
         }
 
         // =====================================================================
-        // WEB3FORMS INTERVIEW INVITE SUBMISSION + AI SYNC
+        // WEB3FORMS INTERVIEW INVITE SUBMISSION + WHATSAPP FALLBACK
         // =====================================================================
+        function scrollToContactAndFocus() {
+            const sec = document.getElementById("contact");
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+            setTimeout(() => {
+                const inp = document.getElementById("hr-name");
+                if (inp) inp.focus();
+            }, 500);
+        }
+
+        function handleWhatsAppRedirect(e) {
+            // Allow normal target=_blank navigation on live Vercel, plus show helpful fallback toast in sandboxed previews
+            if (window.self !== window.top) {
+                copyTextToClipboard("+91 9593269481", "WhatsApp: +91 9593269481 copied (Preview blocks external apps)");
+            }
+        }
+
         async function handleInterviewSubmit(e) {
             e.preventDefault();
             const btn = document.getElementById("hr-submit-btn");
@@ -2063,8 +2053,7 @@
                 fb.textContent = "✓ Saved in Sakir's AI Tracker! (Note: Direct network call blocked in sandbox preview; works live on Vercel).";
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>Send Interview Invite to Sakir</span>`;
-                lucide.createIcons();
+                btn.innerHTML = `<span>Send Interview Invite to Sakir</span>`;
             }
         }
 
@@ -2163,7 +2152,6 @@
 
         function openInstallModal() {
             document.getElementById("install-app-modal").classList.remove("hidden");
-            lucide.createIcons();
         }
 
         function closeInstallModal() {
@@ -2211,7 +2199,6 @@
             }
 
             if (willOpen) {
-                lucide.createIcons();
                 const inp = document.getElementById("ai-input");
                 if (inp && window.innerWidth > 640) setTimeout(() => inp.focus(), 100);
             }
@@ -2231,26 +2218,28 @@
         function resetAiWelcomeMessage() {
             const box = document.getElementById("ai-messages");
             if (!box) return;
+            const welcomeSpeech = "Hello! I am Sakir Khan's AI Co-Pilot. Ask me about Sakir Khan, Advanced Excel MIS, L1 Desktop Support, or your interview submission status.";
             box.innerHTML = `
                 <div class="ios-glass rounded-2xl rounded-tl-none p-3.5 text-theme-main leading-relaxed space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="px-2 py-0.5 rounded-full bg-accent-soft text-accent text-[10px] font-extrabold uppercase">Executive Co-Pilot</span>
-                        <span class="text-[10px] text-emerald-400 font-semibold">● Online</span>
+                        <button type="button" onclick="speakAiText('${welcomeSpeech.replace(/'/g, "\\'")}', true)" class="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-accent-soft text-accent text-[10px] font-bold flex items-center gap-1">
+                            <span>🔊 Listen</span>
+                        </button>
                     </div>
                     <p>
                         Hello! I'm <strong>Sakir Khan's AI Co-Pilot</strong>. Tap <strong>"👤 About Sakir Khan"</strong> below for his complete candidate dossier &amp; direct contact details, or ask by text/voice about <strong>MIS &amp; Excel</strong>, <strong>L1 Desktop Support</strong>, or your <strong>Interview Submission Status</strong>.
                     </p>
                     <div class="flex flex-wrap gap-1.5 pt-1">
-                        <button type="button" onclick="askSuggested('About Sakir Khan')" class="px-2.5 py-1.5 rounded-xl bg-accent text-[11px] font-extrabold flex items-center gap-1 shadow">
-                            <i data-lucide="user-check" class="w-3 h-3"></i> About Sakir Khan
+                        <button type="button" onclick="askSuggested('About Sakir Khan')" class="px-2.5 py-1.5 rounded-xl bg-accent text-[11px] font-extrabold shadow">
+                            👤 About Sakir Khan
                         </button>
-                        <button type="button" onclick="downloadCandidateResume()" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-theme text-theme-main text-[11px] font-bold flex items-center gap-1">
-                            <i data-lucide="download" class="w-3 h-3 text-accent"></i> Download CV
+                        <button type="button" onclick="downloadCandidateResume()" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-theme text-theme-main text-[11px] font-bold">
+                            Download CV
                         </button>
                     </div>
                 </div>
             `;
-            lucide.createIcons();
         }
 
         function askSuggested(text) {
@@ -2283,9 +2272,19 @@
             aiBubble.className = "mr-auto max-w-[94%] ios-glass rounded-2xl rounded-tl-none p-3.5 text-theme-main leading-relaxed space-y-2.5";
             aiBubble.innerHTML = reply.html;
 
+            const actionRow = document.createElement("div");
+            actionRow.className = "flex flex-wrap gap-1.5 pt-1.5 border-t border-theme/50";
+
+            if (reply.speech) {
+                const listenBtn = document.createElement("button");
+                listenBtn.type = "button";
+                listenBtn.className = "px-2.5 py-1 rounded-lg bg-white/10 hover:bg-accent-soft text-accent text-[10px] font-bold";
+                listenBtn.textContent = "🔊 Listen";
+                listenBtn.onclick = () => speakAiText(reply.speech, true);
+                actionRow.appendChild(listenBtn);
+            }
+
             if (reply.actions && reply.actions.length) {
-                const actionRow = document.createElement("div");
-                actionRow.className = "flex flex-wrap gap-1.5 pt-1.5 border-t border-theme/50";
                 reply.actions.forEach((act) => {
                     if (act === "copyPhone") {
                         actionRow.innerHTML += `<button type="button" onclick="copyTextToClipboard('+91 9593269481', 'Phone copied!')" class="px-2.5 py-1 rounded-lg bg-accent-soft text-accent text-[10px] font-bold">Copy Phone</button>`;
@@ -2297,15 +2296,17 @@
                         actionRow.innerHTML += `<button type="button" onclick="toggleAiDrawer(); scrollToContactAndFocus();" class="px-2.5 py-1 rounded-lg bg-white/10 border border-theme text-theme-main text-[10px] font-bold">Open Interview Form</button>`;
                     }
                 });
+            }
+
+            if (actionRow.children.length) {
                 aiBubble.appendChild(actionRow);
             }
 
             box.appendChild(aiBubble);
             box.scrollTop = box.scrollHeight;
-            lucide.createIcons();
 
             if (voiceOutputEnabled && reply.speech) {
-                speakAiText(reply.speech);
+                speakAiText(reply.speech, false);
             }
         }
 
@@ -2386,7 +2387,7 @@
                     html: `
                         <p><strong>Sakir's MIS &amp; Advanced Excel Expertise:</strong></p>
                         <ul class="list-disc pl-4 space-y-1 text-[11px] text-theme-sub">
-                            <li><strong class="text-theme-main">Lookup &amp; Aggregation:</strong> <code>=XLOOKUP(lookup_val, lookup_arr, return_arr, "Not Found")</code> and multi-criteria <code>=SUMIFS()</code> / <code>COUNTIFS()</code> for daily SLA &amp; error-rate tracking.</li>
+                            <li><strong class="text-theme-main">Lookup &amp; Aggregation:</strong> <code>=XLOOKUP(lookup_val, lookup_arr, return_arr, "Not Found")</code> and multi-criteria <code>=SUMIFS()</code> / <code>=COUNTIFS()</code> for daily SLA &amp; error-rate tracking.</li>
                             <li><strong class="text-theme-main">Reporting Automation:</strong> Dynamic PivotTables, Slicers, Power Query cleanup, and TAT compliance dashboards built from real Tech Mahindra DQ operations.</li>
                         </ul>
                     `,
@@ -2433,8 +2434,47 @@
         }
 
         // =====================================================================
-        // ROBUST VOICE RECOGNITION (EN-IN / HI-IN) & TEXT-TO-SPEECH
+        // ROBUST VOICE RECOGNITION (EN-IN / HI-IN) & FIXED TTS AUDIO OUTPUT
         // =====================================================================
+        let cachedVoices = [];
+        let ttsHeartbeatTimer = null;
+
+        function initSpeechSynthesisVoices() {
+            if (!("speechSynthesis" in window)) return;
+            const load = () => {
+                try {
+                    cachedVoices = window.speechSynthesis.getVoices() || [];
+                } catch (e) {}
+            };
+            load();
+            if ("onvoiceschanged" in window.speechSynthesis) {
+                window.speechSynthesis.onvoiceschanged = load;
+            }
+        }
+
+        function pickBestVoice(langCode) {
+            if (!cachedVoices.length && "speechSynthesis" in window) {
+                try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+            }
+            if (!cachedVoices.length) return null;
+            const lowerLang = (langCode || "en-IN").toLowerCase();
+            return (
+                cachedVoices.find((v) => v.lang && v.lang.toLowerCase() === lowerLang) ||
+                cachedVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lowerLang.split("-")[0])) ||
+                cachedVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+                cachedVoices[0]
+            );
+        }
+
+        function sanitizeTextForSpeech(raw) {
+            return String(raw || "")
+                .replace(/https?:\/\/\S+/g, "")
+                .replace(/[*#`_~>]+/g, " ")
+                .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
         function toggleSpeechRecognitionLang() {
             recognitionLang = recognitionLang === "en-IN" ? "hi-IN" : "en-IN";
             const btn = document.getElementById("voice-lang-btn");
@@ -2445,20 +2485,65 @@
         function toggleVoiceOutput() {
             voiceOutputEnabled = !voiceOutputEnabled;
             const lbl = document.getElementById("voice-tts-label");
+            const btn = document.getElementById("voice-tts-btn");
             if (lbl) lbl.textContent = voiceOutputEnabled ? "Voice ON" : "Voice OFF";
-            if (!voiceOutputEnabled && "speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
+            if (btn) {
+                btn.classList.toggle("bg-accent", voiceOutputEnabled);
+                btn.classList.toggle("bg-white/10", !voiceOutputEnabled);
+                btn.classList.toggle("text-theme-sub", !voiceOutputEnabled);
             }
-            showIosToast(voiceOutputEnabled ? "AI Voice Reply ON" : "AI Voice Reply Muted");
+
+            if (!voiceOutputEnabled) {
+                if (ttsHeartbeatTimer) clearInterval(ttsHeartbeatTimer);
+                if ("speechSynthesis" in window) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                showIosToast("AI Voice Reply Muted");
+            } else {
+                speakAiText("Voice mode enabled. Ask me anything about Sakir Khan.", true);
+                showIosToast("AI Voice Reply ON");
+            }
         }
 
-        function speakAiText(text) {
-            if (!("speechSynthesis" in window)) return;
+        function speakAiText(text, forceSpeak = false) {
+            if (!forceSpeak && !voiceOutputEnabled) return;
+            if (!("speechSynthesis" in window)) {
+                showIosToast("Text-to-Speech is not supported in this browser.");
+                return;
+            }
+            const cleanText = sanitizeTextForSpeech(text);
+            if (!cleanText) return;
+
             try {
+                if (ttsHeartbeatTimer) clearInterval(ttsHeartbeatTimer);
                 window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = recognitionLang;
-                utter.rate = 1.02;
+                window.speechSynthesis.resume();
+
+                const utter = new SpeechSynthesisUtterance(cleanText);
+                utter.lang = recognitionLang || "en-IN";
+                utter.rate = 1.0;
+                utter.pitch = 1.0;
+                utter.volume = 1.0;
+
+                const chosenVoice = pickBestVoice(utter.lang);
+                if (chosenVoice) utter.voice = chosenVoice;
+
+                ttsHeartbeatTimer = setInterval(() => {
+                    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+                        window.speechSynthesis.pause();
+                        window.speechSynthesis.resume();
+                    } else if (!window.speechSynthesis.speaking) {
+                        clearInterval(ttsHeartbeatTimer);
+                    }
+                }, 9000);
+
+                utter.onend = () => {
+                    if (ttsHeartbeatTimer) clearInterval(ttsHeartbeatTimer);
+                };
+                utter.onerror = () => {
+                    if (ttsHeartbeatTimer) clearInterval(ttsHeartbeatTimer);
+                };
+
                 window.speechSynthesis.speak(utter);
             } catch (e) {}
         }
